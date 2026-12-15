@@ -1,54 +1,85 @@
 from config_nube import supabase
 
-def iniciar_sesion(email, password):
-    email_clean = email.strip().lower()
-    
-    # 1. Consulta directa a Supabase (Fuente de verdad)
+USUARIOS_SISTEMA = {
+    "admin@reyxa.co": {
+        "password": "agropulso2026",
+        "nombre_completo": "Ing. Felipe Reyes (Admin)",
+        "email": "admin@reyxa.co",
+        "rol": "ADMIN",
+        "estacion_asignada": None,
+        "finca_nombre": "Red Departamental Cundinamarca",
+    },
+    "coordinacion@agropulso.org": {
+        "password": "agropulso2026",
+        "nombre_completo": "Coordinación Agro Pulso",
+        "email": "coordinacion@agropulso.org",
+        "rol": "ADMIN",
+        "estacion_asignada": None,
+        "finca_nombre": "Red Departamental Cundinamarca",
+    },
+    "sopo": {
+        "password": "sopo2026",
+        "nombre_completo": "Encargado Finca Sopó",
+        "email": "finca.sopo@agropulso.org",
+        "rol": "FINCA",
+        "estacion_asignada": "UDVTA-SOP-16",
+        "finca_nombre": "Finca Piloto Sopó",
+    },
+    "finca.sopo@agropulso.org": {
+        "password": "sopo2026",
+        "nombre_completo": "Encargado Finca Sopó",
+        "email": "finca.sopo@agropulso.org",
+        "rol": "FINCA",
+        "estacion_asignada": "UDVTA-SOP-16",
+        "finca_nombre": "Finca Piloto Sopó",
+    },
+    "ubate": {
+        "password": "ubate2026",
+        "nombre_completo": "Encargado Finca Ubaté",
+        "email": "finca.ubate@agropulso.org",
+        "rol": "FINCA",
+        "estacion_asignada": "UDVTA-UBA-12",
+        "finca_nombre": "Finca Piloto Ubaté",
+    },
+    "finca.ubate@agropulso.org": {
+        "password": "ubate2026",
+        "nombre_completo": "Encargado Finca Ubaté",
+        "email": "finca.ubate@agropulso.org",
+        "rol": "FINCA",
+        "estacion_asignada": "UDVTA-UBA-12",
+        "finca_nombre": "Finca Piloto Ubaté",
+    },
+}
+
+
+def iniciar_sesion(usuario: str, password: str):
+    clave = (usuario or "").strip().lower()
+    pwd = (password or "").strip()
+
+    if clave in USUARIOS_SISTEMA and USUARIOS_SISTEMA[clave]["password"] == pwd:
+        perfil = USUARIOS_SISTEMA[clave].copy()
+        perfil.pop("password", None)
+        return perfil
+
     try:
-        res = supabase.table("usuarios").select("*").eq("email", email_clean).execute()
-        if res.data and len(res.data) > 0:
-            usr = res.data[0]
-            pass_db = usr.get("password_hash") or usr.get("password")
-            
-            if pass_db == password:
-                tipo_cli = usr.get("tipo_cliente") or "PRIVADO_B2B"
-                return {
-                    "id": usr.get("id"),
-                    "email": usr.get("email"),
-                    "nombre_completo": usr.get("nombre_completo", "Usuario REYXA"),
-                    "rol": usr.get("rol", "OPERADOR"),
-                    "tipo_cliente": tipo_cli,
-                    "finca_id": usr.get("finca_id", "FINCA_DEFAULT"),
-                    "nombre_organizacion": (
-                        "Reservorio Comunitario - Facatativá" 
-                        if tipo_cli == "GOBERNACION_B2G" 
-                        else "Finca Comercial San José"
-                    )
-                }
-    except Exception as e:
-        print(f"Error consultando Supabase: {e}")
-        
-    # 2. Respaldos locales para desarrollo (Fallback maestro)
-    if email_clean == "admin@reyxacol.com" and password == "reyxa2026":
-        return {
-            "id": 1,
-            "email": "admin@reyxacol.com",
-            "nombre_completo": "Wilmar Reyes",
-            "rol": "ADMINISTRADOR",
-            "tipo_cliente": "PRIVADO_B2B",
-            "finca_id": "1",
-            "nombre_organizacion": "Finca Comercial San José"
-        }
-        
-    if email_clean == "lider.vereda@jac.gov.co" and password == "reyxa2026":
-        return {
-            "id": 2,
-            "email": "lider.vereda@jac.gov.co",
-            "nombre_completo": "Carlos Mendoza (Líder Veredal)",
-            "rol": "OPERADOR_COMUNITARIO",
-            "tipo_cliente": "GOBERNACION_B2G",
-            "finca_id": "RESERVORIO_FACATATIVA",
-            "nombre_organizacion": "Reservorio Comunitario - Facatativá"
-        }
-    
+        res = (
+            supabase.table("usuarios")
+            .select("*")
+            .eq("email", clave)
+            .eq("password", pwd)
+            .limit(1)
+            .execute()
+        )
+        if res.data:
+            u = res.data[0]
+            return {
+                "nombre_completo": u.get("nombre_completo", clave),
+                "email": u.get("email", clave),
+                "rol": u.get("rol", "FINCA"),
+                "estacion_asignada": u.get("estacion_asignada"),
+                "finca_nombre": u.get("finca_nombre", "Predio Monitoreado"),
+            }
+    except Exception:
+        pass
+
     return None
