@@ -10,21 +10,29 @@ import streamlit as st
 st.set_page_config(page_title="Agro Pulso | Red UDVTA Cundinamarca • By REYXA", page_icon="🌱", layout="wide", initial_sidebar_state="expanded")
 
 
-@st.cache_data(ttl=300)
-def cargar_fondo():
-    for nombre in ["fondo_agropulso", "Gemini_Generated_Image_wt3mplwt3mplwt3m"]:
-        for carpeta in ["", "assets/", "img/"]:
-            for ext in ["", ".jpeg", ".jpg", ".png", ".webp", ".JPEG", ".JPG", ".PNG"]:
-                ruta = f"{carpeta}{nombre}{ext}"
-                if os.path.isfile(ruta):
+@st.cache_data(ttl=60)
+def cargar_archivo_b64(nombres_exactos):
+    objetivos = [n.lower() for n in nombres_exactos]
+    for carpeta in [".", "assets", "img"]:
+        if os.path.isdir(carpeta):
+            for archivo in os.listdir(carpeta):
+                if archivo.lower() in objetivos:
+                    ruta = os.path.join(carpeta, archivo)
                     with open(ruta, "rb") as f:
                         b64 = base64.b64encode(f.read()).decode()
-                    mime = "image/jpeg" if ruta.lower().endswith((".jpg", ".jpeg")) else "image/png"
-                    return (
-                        f'.stApp {{ background-color:#F4F9F6 !important; '
-                        f'background-image:linear-gradient(rgba(244,249,246,0.84), rgba(244,249,246,0.87)), url("data:{mime};base64,{b64}") !important; '
-                        f'background-size:100% 100% !important; background-attachment:fixed !important; }}'
-                    )
+                    mime = "image/png" if archivo.lower().endswith(".png") else "image/jpeg"
+                    return b64, mime
+    return None, None
+
+
+def css_fondo_app():
+    b64, mime = cargar_archivo_b64(["Gemini_Generated_Image_wt3mplwt3mplwt3m.jpeg", "fondo_agropulso.jpeg", "fondo_agropulso.jpg", "fondo_agropulso.png"])
+    if b64:
+        return (
+            f'.stApp {{ background-color:#F4F9F6 !important; '
+            f'background-image:linear-gradient(rgba(244,249,246,0.84), rgba(244,249,246,0.87)), url("data:{mime};base64,{b64}") !important; '
+            f'background-size:100% 100% !important; background-attachment:fixed !important; }}'
+        )
     return ".stApp { background-color:#F2F6F4 !important; }"
 
 
@@ -32,9 +40,9 @@ st.markdown(
     f"""<style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
     html, body, [class*="css"] {{ font-family:'Plus Jakarta Sans',sans-serif; }}
-    {cargar_fondo()}
+    {css_fondo_app()}
     [data-testid="stHeader"] {{ background:transparent !important; }}
-    .block-container {{ padding-top:2.3rem !important; padding-bottom:2.5rem !important; max-width:1360px; }}
+    .block-container {{ padding-top:2.2rem !important; padding-bottom:2.4rem !important; max-width:1360px; }}
     [data-testid="stSidebar"] {{ background:rgba(15,41,30,0.96) !important; border-right:1px solid #234E3B; }}
     [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
     [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] .stMarkdown {{ color:#ECFDF5 !important; }}
@@ -125,60 +133,60 @@ def semaforo(t_aire, h_suelo, ph, vpd, cultivo):
     return "#15803D", "rgba(240,253,244,0.97)", "🟢 SEMÁFORO VERDE — KITS AIRE Y SUELO EN RANGO ÓPTIMO", f"Suelo ({h_suelo:.1f}% hum, pH {ph}) y Aire ({t_aire:.1f} °C, VPD {vpd} kPa) estables para {cultivo}."
 
 
-def escenario_taller_svg(ta, hs, ph, tds):
-    """Genera el Espejo del Potrero (SVG ligero + explicación didáctica para productores)."""
+def escenario_taller_visual(ta, hs, ph, tds):
     if ta <= 4.0:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#1E3A8A", "#334155", "#BAE6FD", "#E0F2FE", "#1D4ED8", "#EFF6FF"
+        archivos, borde, fondo = ["helada.jpeg", "helada.jpg"], "#1D4ED8", "#EFF6FF"
         icono, titulo = "❄️ ESCARCHA EN POTRERO (KIT AIRE ≤ 4 °C)", "Alerta Temprana de Helada"
-        explicacion = "El aire frío está congelando el agua dentro de las hojas. El pasto se quema por frío y frena su rebrote durante semanas."
+        explicacion = "El aire frío congela el agua dentro de las hojas. El pasto se quema por frío y frena su rebrote durante semanas."
         accion = "Acción práctica: Activar barreras vivas, riego antihelada en madrugada o cobertura protectora."
-        extra = '<circle cx="80" cy="40" r="4" fill="#FFF"/><circle cx="190" cy="30" r="5" fill="#FFF"/><circle cx="310" cy="48" r="4" fill="#FFF"/><text x="210" y="55" font-size="22" text-anchor="middle" fill="#FFF" font-weight="bold">❄️ 2.5°C RIESGO TÉRMICO</text>'
+        badge = "❄️ RIESGO TÉRMICO POR HELADA"
     elif tds > 1200:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#FEF3C7", "#78350F", "#D97706", "#92400E", "#B45309", "#FFFBEB"
+        archivos, borde, fondo = ["excesosales.jpeg", "excesosales.jpg"], "#B45309", "#FFFBEB"
         icono, titulo = "🔥 PASTIZAL QUEMADO POR EXCESO DE SALES (TDS > 1.200 ppm)", "Saturación Salina / Sobrefertilización"
-        explicacion = "Hay demasiadas sales disueltas en la zona de la raíz. En lugar de hidratar, el suelo 'chupa' el agua de la raíz y quema las puntas."
-        accion = "Acción práctica: Fraccionar el abono, aplicar materia orgánica y hacer lavado hídrico controlado."
-        extra = '<path d="M55 125 L62 102 L70 125 Z" fill="#7C2D12"/><path d="M165 125 L173 98 L182 125 Z" fill="#7C2D12"/><path d="M285 125 L293 100 L302 125 Z" fill="#7C2D12"/><text x="210" y="48" font-size="14" text-anchor="middle" fill="#92400E" font-weight="bold">⚡ PUNTAS QUEMADAS POR SALES</text>'
+        explicacion = "Demasiadas sales disueltas en la raíz: en lugar de hidratar, el suelo extrae agua de la raíz y quema las puntas."
+        accion = "Acción práctica: Fraccionar el abono, incorporar materia orgánica y realizar lavado hídrico controlado."
+        badge = "⚡ PUNTAS QUEMADAS POR EXCESO DE SALES"
     elif ph < 5.5:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#ECFCCB", "#713F12", "#CA8A04", "#EAB308", "#CA8A04", "#FEFCE8"
+        archivos, borde, fondo = ["acido.jpeg", "acido.jpg"], "#CA8A04", "#FEFCE8"
         icono, titulo = "🔒 CANDADO ÁCIDO EN RAÍZ (PEACHÍMETRO pH < 5.5)", "Nutrientes Bloqueados por Acidez"
-        explicacion = "Aunque eches bultos de abono, la acidez cierra la puerta de la raíz. El pasto se pone amarillento y se pierde dinero en fertilizante."
-        accion = "Acción práctica: Aplicar enmienda calcárea (cal agrícola/dolomita) antes de volver a fertilizar."
-        extra = '<rect x="175" y="142" width="70" height="32" rx="8" fill="#B91C1C"/><text x="210" y="163" font-size="13" text-anchor="middle" fill="#FFF" font-weight="bold">🔒 N-P-K CERRADO</text>'
+        explicacion = "Aunque apliques abono, la acidez cierra la puerta de la raíz. El pasto amarillea y se pierde inversión en fertilizante."
+        accion = "Acción práctica: Aplicar enmienda calcárea (cal agrícola o dolomita) antes de volver a fertilizar."
+        badge = "🔒 N-P-K BLOQUEADO EN RAÍZ POR ACIDEZ"
     elif ph > 7.5:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#F1F5F9", "#64748B", "#A3E635", "#BEF264", "#475569", "#F8FAFC"
+        archivos, borde, fondo = ["acido.jpeg", "acido.jpg"], "#475569", "#F8FAFC"
         icono, titulo = "🧪 SUELO ALCALINO (PEACHÍMETRO pH > 7.5)", "Bloqueo de Hierro y Micronutrientes"
-        explicacion = "El pH alto impide que la planta tome hierro y zinc; las hojas nuevas salen pálidas aunque haya humedad."
+        explicacion = "El pH alto impide que la planta absorba hierro y zinc; las hojas nuevas salen pálidas aunque haya humedad."
         accion = "Acción práctica: Incorporar compost, humus o fertilizantes de reacción ácida."
-        extra = '<rect x="170" y="142" width="80" height="32" rx="8" fill="#475569"/><text x="210" y="163" font-size="12" text-anchor="middle" fill="#FFF" font-weight="bold">🔒 Fe / Zn BLOQUEADO</text>'
+        badge = "🔒 Fe / Zn BLOQUEADOS POR ALCALINIDAD"
     elif hs < 35.0:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#FFEDD5", "#9A3412", "#D97706", "#B45309", "#C2410C", "#FFF7ED"
+        archivos, borde, fondo = ["sequia.jpeg", "sequia.jpg"], "#C2410C", "#FFF7ED"
         icono, titulo = "🏜️ POTRERO SEDIENTO Y AGRIETADO (HUMEDAD < 35%)", "Déficit Hídrico Crítico"
-        explicacion = "La tierra perdió su reserva de agua. La planta cierra sus poros para no morir y detiene por completo la producción de hoja."
+        explicacion = "La tierra perdió su reserva de agua. La planta cierra sus estomas para sobrevivir y detiene la producción de hoja."
         accion = "Acción práctica: Programar riego urgente y dejar cobertura vegetal (mulch) para frenar evaporación."
-        extra = '<path d="M90 130 L105 155 L95 175 M250 130 L238 158 L248 178" stroke="#451A03" stroke-width="3" fill="none"/><text x="210" y="48" font-size="14" text-anchor="middle" fill="#9A3412" font-weight="bold">☀️ SUELO SECO • CRECIMIENTO DETENIDO</text>'
+        badge = "☀️ SUELO SECO • CRECIMIENTO DETENIDO"
     elif hs > 85.0:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#E0F2FE", "#1E3A8A", "#15803D", "#0284C7", "#0369A1", "#F0F9FF"
+        archivos, borde, fondo = ["encharcado.jpeg", "encharcado.jpg"], "#0369A1", "#F0F9FF"
         icono, titulo = "🌊 SUELO ENCHARCADO SIN OXÍGENO (HUMEDAD > 85%)", "Asfixia Radicular y Riesgo de Hongos"
-        explicacion = "El exceso de agua desplazó el aire del suelo. Las raíces se ahogan, dejan de absorber nutrientes y aparecen pudriciones."
+        explicacion = "El exceso de agua desplazó el aire del suelo. Las raíces se ahogan, dejan de comer y aparecen pudriciones."
         accion = "Acción práctica: Revisar zanjas de drenaje, evitar pisoteo de ganado y suspender aportes de agua."
-        extra = '<rect x="0" y="122" width="420" height="14" fill="#38BDF8" opacity="0.75"/><text x="210" y="48" font-size="14" text-anchor="middle" fill="#0369A1" font-weight="bold">💧 RAÍZ SIN OXÍGENO</text>'
+        badge = "💧 RAÍZ SIN OXÍGENO POR SATURACIÓN"
     else:
-        cielo, suelo, pasto1, pasto2, borde, fondo = "#DCFCE7", "#5C4033", "#16A34A", "#22C55E", "#15803D", "#F0FDF4"
+        archivos, borde, fondo = ["optimo.jpeg", "optimo.jpg"], "#15803D", "#F0FDF4"
         icono, titulo = "🌿 LOTE VERDE VIGOROSO (KITS AIRE Y SUELO EN EQUILIBRIO)", "Condiciones Óptimas de Producción"
-        explicacion = "La raíz tiene agua, oxígeno y pH abierto para comer todo el abono, mientras el aire mantiene el cultivo transpirando sin estrés."
-        accion = "Acción práctica: Mantener plan de manejo actual y registrar muestra como referencia de finca."
-        extra = '<circle cx="365" cy="36" r="18" fill="#FACC15"/><text x="210" y="162" font-size="13" text-anchor="middle" fill="#DCFCE7" font-weight="bold">✅ ABSORCIÓN ACTIVA DE NUTRIENTES</text>'
+        explicacion = "La raíz tiene agua, oxígeno y pH abierto para aprovechar el abono, mientras el aire mantiene el cultivo sin estrés."
+        accion = "Acción práctica: Mantener plan de manejo actual y guardar muestra como referencia de finca."
+        badge = "✅ ABSORCIÓN ACTIVA DE NUTRIENTES"
 
-    svg = (
-        f'<svg viewBox="0 0 420 185" style="width:100%; height:195px; border-radius:12px; border:2px solid {borde};">'
-        f'<rect width="420" height="130" fill="{cielo}"/>'
-        f'<rect y="130" width="420" height="55" fill="{suelo}"/>'
-        f'<path d="M25 130 Q35 72 45 130 M50 130 Q62 65 72 130 M85 130 Q95 78 105 130 M120 130 Q132 62 145 130 M160 130 Q172 74 185 130 M205 130 Q218 60 230 130 M250 130 Q262 72 275 130 M295 130 Q308 64 320 130 M340 130 Q352 75 365 130 M380 130 Q392 68 402 130" stroke="{pasto1}" stroke-width="7" fill="none" stroke-linecap="round"/>'
-        f'<path d="M38 130 Q48 84 58 130 M75 130 Q86 80 96 130 M142 130 Q152 82 162 130 M228 130 Q238 78 248 130 M318 130 Q328 84 338 130" stroke="{pasto2}" stroke-width="5" fill="none" stroke-linecap="round"/>'
-        f'{extra}</svg>'
-    )
-    return borde, fondo, icono, titulo, explicacion, accion, svg
+    img_b64, img_mime = cargar_archivo_b64(archivos)
+    if img_b64:
+        media_html = (
+            f'<div style="position:relative; width:100%; height:245px; border-radius:14px; overflow:hidden; border:3px solid {borde}; box-shadow:0 8px 20px rgba(0,0,0,0.14);">'
+            f'<img src="data:{img_mime};base64,{img_b64}" style="width:100%; height:100%; object-fit:cover;">'
+            f'<div style="position:absolute; bottom:10px; left:10px; right:10px; background:rgba(15,41,30,0.88); color:#FFF; padding:7px 12px; border-radius:8px; font-size:0.82rem; font-weight:700; text-align:center;">{badge}</div></div>'
+        )
+    else:
+        media_html = f'<div style="height:245px; background:{fondo}; border:3px dashed {borde}; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:700; color:{borde};">{badge}</div>'
+    return borde, fondo, icono, titulo, explicacion, accion, media_html
 
 
 if "perfil" not in st.session_state:
@@ -256,7 +264,6 @@ with st.sidebar:
         st.session_state.modo_taller = False
         st.rerun()
 
-# --- CABECERA PRINCIPAL CON ACCESO DIRECTO AL MODO TALLER EN VIVO ---
 col_head, col_btn_taller = st.columns([3.3, 1.1])
 titulo_sup = "🎓 Taller Demostrativo en Finca" if st.session_state.modo_taller else (f"{finca_nom} — {muni_sel}" if rol == "FINCA" else f"{st.session_state.menu} — {muni_sel}")
 with col_head:
@@ -270,12 +277,10 @@ with col_head:
     )
 with col_btn_taller:
     st.write("")
-    etiqueta_taller = "📊 Volver a Vista Técnica" if st.session_state.modo_taller else "🎓 Modo Taller en Vivo"
-    if st.button(etiqueta_taller, use_container_width=True):
+    if st.button("📊 Volver a Vista Técnica" if st.session_state.modo_taller else "🎓 Modo Taller en Vivo", use_container_width=True):
         st.session_state.modo_taller = not st.session_state.modo_taller
         st.rerun()
 
-# --- LECTURA DE SENSORES (COMÚN PARA MODO TALLER Y MONITOR) ---
 df = leer_tabla("lecturas_sensores", 100, cod_est)
 ts_act, hs_act, ph_act, tds_act = 17.5, 58.0, 6.4, 490.0
 ta_act, ha_act, lux_act = 18.2, 64.0, 14500.0
@@ -292,9 +297,6 @@ if not df.empty:
     except Exception:
         pass
 
-# ==============================================================================
-# VISTA DIDÁCTICA: MODO TALLER EN VIVO (PARA PROYECTAR EN LA FINCA)
-# ==============================================================================
 if st.session_state.modo_taller:
     st.markdown(
         '<div style="background:rgba(15,41,30,0.95); color:#ECFDF5; border-radius:12px; padding:12px 18px; margin-bottom:14px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:10px; font-size:0.82rem;">'
@@ -305,8 +307,7 @@ if st.session_state.modo_taller:
         unsafe_allow_html=True,
     )
 
-    usar_sim_taller = st.toggle("🎛️ Activar Simulador de Escenarios en Vivo (para demostración sin esperar clima)", value=False)
-    if usar_sim_taller:
+    if st.toggle("🎛️ Activar Simulador de Escenarios en Vivo (para demostración sin esperar clima)", value=False):
         b1, b2, b3, b4, b5, b6 = st.columns(6)
         if b1.button("🌿 Lote Óptimo", use_container_width=True):
             st.session_state.sim_vals = (6.5, 480, 62.0, 18.5)
@@ -329,18 +330,18 @@ if st.session_state.modo_taller:
         ta_act = sc4.slider("🌡️ Temp. Aire (°C)", 0.0, 35.0, float(def_ta), 0.5)
 
     vpd = vpd_kpa(ta_act, ha_act)
-    borde, fondo, icono_esc, tit_esc, exp_esc, acc_esc, svg_potrero = escenario_taller_svg(ta_act, hs_act, ph_act, tds_act)
+    borde, fondo, icono_esc, tit_esc, exp_esc, acc_esc, media_potrero = escenario_taller_visual(ta_act, hs_act, ph_act, tds_act)
 
-    col_svg, col_diag = st.columns([1.25, 1.55])
-    with col_svg:
-        st.markdown(svg_potrero, unsafe_allow_html=True)
+    col_img, col_diag = st.columns([1.35, 1.45])
+    with col_img:
+        st.markdown(media_potrero, unsafe_allow_html=True)
     with col_diag:
         st.markdown(
-            f'<div style="background:{fondo}; border:1px solid {borde}55; border-left:7px solid {borde}; border-radius:14px; padding:18px 20px; height:195px; display:flex; flex-direction:column; justify-content:center;">'
+            f'<div style="background:{fondo}; border:1px solid {borde}55; border-left:7px solid {borde}; border-radius:14px; padding:18px 20px; min-height:245px; display:flex; flex-direction:column; justify-content:center;">'
             f'<div style="color:{borde}; font-weight:800; font-size:0.82rem; letter-spacing:0.4px;">{icono_esc}</div>'
             f'<h3 style="color:#0F291E; font-weight:800; font-size:1.35rem; margin:4px 0 8px 0;">{tit_esc}</h3>'
-            f'<p style="color:#1E293B; font-size:0.92rem; margin:0 0 8px 0; line-height:1.4;">{exp_esc}</p>'
-            f'<div style="background:rgba(255,255,255,0.85); padding:6px 10px; border-radius:8px; color:#0F291E; font-size:0.84rem; font-weight:700;">👉 {acc_esc}</div></div>',
+            f'<p style="color:#1E293B; font-size:0.92rem; margin:0 0 10px 0; line-height:1.45;">{exp_esc}</p>'
+            f'<div style="background:rgba(255,255,255,0.92); padding:7px 12px; border-radius:8px; color:#0F291E; font-size:0.84rem; font-weight:700;">👉 {acc_esc}</div></div>',
             unsafe_allow_html=True,
         )
 
@@ -357,9 +358,8 @@ if st.session_state.modo_taller:
     cc1, cc2, cc3 = st.columns([2.2, 1.1, 0.8])
     nom_muestra = cc1.text_input("Nombre del Productor / Lote (ej. Don Carlos - Potrero Norte)", value="", placeholder="Escribe el nombre antes de capturar la lectura...")
     if cc2.button("📸 Capturar Muestra Actual", use_container_width=True):
-        etiqueta_m = nom_muestra.strip() or f"Muestra #{len(st.session_state.muestras_taller) + 1}"
         st.session_state.muestras_taller.append({
-            "Productor / Lote": etiqueta_m,
+            "Productor / Lote": nom_muestra.strip() or f"Muestra #{len(st.session_state.muestras_taller) + 1}",
             "Diagnóstico": tit_esc,
             "pH": round(ph_act, 2),
             "TDS (ppm)": int(tds_act),
@@ -390,11 +390,8 @@ if st.session_state.modo_taller:
         st.dataframe(df_muestras, use_container_width=True, hide_index=True)
         st.download_button("📥 Descargar Tabla Comparativa del Taller (.csv)", df_muestras.to_csv(index=False), f"Taller_Muestras_{cod_est}_{date.today()}.csv", "text/csv")
     else:
-        st.info("💡 Sumerge las sondas en la muestra de un productor y presiona **📸 Capturar Muestra Actual** para ir armando la tabla comparativa frente al grupo.")
+        st.info("💡 Sumerge las sondas en la muestra de un productor y presiona **📸 Capturar Muestra Actual** para armar la tabla comparativa frente al grupo.")
 
-# ==============================================================================
-# VISTA TÉCNICA ESTÁNDAR (MONITOREO KITS AIRE Y SUELO + MÓDULOS)
-# ==============================================================================
 elif rol == "FINCA" or st.session_state.menu == "Monitor UDVTA":
     if df.empty:
         st.info(f"📡 **Estación {cod_est} ({muni_sel}) lista para vinculación en campo.** Mostrando valores de referencia para **{kits_activos}**.")
