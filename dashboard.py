@@ -20,7 +20,11 @@ def cargar_fondo():
                     with open(ruta, "rb") as f:
                         b64 = base64.b64encode(f.read()).decode()
                     mime = "image/jpeg" if ruta.lower().endswith((".jpg", ".jpeg")) else "image/png"
-                    return f'.stApp {{ background-color:#F4F9F6 !important; background-image:url("data:{mime};base64,{b64}") !important; background-size:100% 100% !important; background-attachment:fixed !important; }}'
+                    return (
+                        f'.stApp {{ background-color:#F4F9F6 !important; '
+                        f'background-image:linear-gradient(rgba(244,249,246,0.83), rgba(244,249,246,0.86)), url("data:{mime};base64,{b64}") !important; '
+                        f'background-size:100% 100% !important; background-attachment:fixed !important; }}'
+                    )
     return ".stApp { background-color:#F2F6F4 !important; }"
 
 
@@ -30,17 +34,23 @@ st.markdown(
     html, body, [class*="css"] {{ font-family:'Plus Jakarta Sans',sans-serif; }}
     {cargar_fondo()}
     [data-testid="stHeader"] {{ background:transparent !important; }}
-    .block-container {{ padding-top:2.5rem !important; padding-bottom:2.5rem !important; max-width:1360px; }}
-    [data-testid="stSidebar"] {{ background:rgba(15,41,30,0.95) !important; border-right:1px solid #234E3B; }}
-    [data-testid="stSidebar"] * {{ color:#ECFDF5 !important; }}
-    [data-testid="stSidebar"] div[data-baseweb="select"] > div {{ background:#1D4634 !important; border-color:#2E6B50 !important; border-radius:8px !important; }}
-    [data-testid="stSidebar"] div.stButton > button {{ background:rgba(255,255,255,0.06) !important; width:100% !important; text-align:left !important; border:1px solid rgba(255,255,255,0.1) !important; border-radius:8px !important; }}
-    [data-testid="stSidebar"] div.stButton > button:hover {{ background:#1E7E48 !important; }}
-    div[data-testid="stMetric"] {{ background:rgba(255,255,255,0.94) !important; border:1px solid #E2E8F0; border-top:4px solid #1E7E48; padding:14px 16px; border-radius:12px; }}
+    .block-container {{ padding-top:2.4rem !important; padding-bottom:2.4rem !important; max-width:1360px; }}
+
+    [data-testid="stSidebar"] {{ background:rgba(15,41,30,0.96) !important; border-right:1px solid #234E3B; }}
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] label, [data-testid="stSidebar"] .stMarkdown {{ color:#ECFDF5 !important; }}
+    [data-testid="stSidebar"] div[data-baseweb="select"] > div {{ background:#1D4634 !important; border-color:#34D399 !important; color:#FFFFFF !important; border-radius:8px !important; }}
+    [data-testid="stSidebar"] div[data-baseweb="select"] span {{ color:#FFFFFF !important; font-weight:600 !important; }}
+    [data-baseweb="popover"] li, [data-baseweb="menu"] li {{ color:#0F291E !important; background:#FFFFFF !important; font-weight:600 !important; }}
+    [data-baseweb="popover"] li:hover, [data-baseweb="menu"] li:hover {{ background:#DCFCE7 !important; }}
+    [data-testid="stSidebar"] div.stButton > button {{ background:rgba(255,255,255,0.07) !important; color:#ECFDF5 !important; width:100% !important; text-align:left !important; border:1px solid rgba(255,255,255,0.12) !important; border-radius:8px !important; }}
+    [data-testid="stSidebar"] div.stButton > button:hover {{ background:#1E7E48 !important; color:#FFFFFF !important; }}
+
+    div[data-testid="stMetric"] {{ background:rgba(255,255,255,0.97) !important; border:1px solid #CBD5E1; border-top:4px solid #1E7E48; padding:14px 16px; border-radius:12px; box-shadow:0 4px 12px rgba(15,41,30,0.05); }}
     div[data-testid="stMetric"] label {{ color:#475569 !important; font-weight:600 !important; font-size:0.82rem !important; }}
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {{ color:#0F291E !important; font-weight:800 !important; font-size:1.55rem !important; }}
     .main div.stButton > button, div.stFormSubmitButton > button, div.stDownloadButton > button {{ background:linear-gradient(135deg,#1E7E48,#155E35) !important; color:#FFF !important; border-radius:8px !important; border:none !important; font-weight:600 !important; }}
-    div[data-testid="stForm"] {{ background:rgba(255,255,255,0.96) !important; border-radius:14px; padding:24px; border:1px solid #CBD5E1 !important; border-top:4px solid #1E7E48 !important; }}
+    div[data-testid="stForm"] {{ background:rgba(255,255,255,0.97) !important; border-radius:14px; padding:24px; border:1px solid #CBD5E1 !important; border-top:4px solid #1E7E48 !important; }}
 </style>""",
     unsafe_allow_html=True,
 )
@@ -53,8 +63,8 @@ USUARIOS = {
 }
 
 SEDES = [
-    ("UDVTA-SOP-16", "Sabana Centro", "Sopó (Piloto 1)", "25758", 2580, "Pastos / Ganadería / Hortalizas", "Kit Aire + Kit Suelo", 4.9089, -73.9389),
-    ("UDVTA-UBA-12", "Ubaté", "Ubaté (Piloto 2)", "25843", 2556, "Pastos / Ganadería de Leche", "Kit Aire + Kit Suelo", 5.3094, -73.8144),
+    ("UDVTA-SOP-16", "Sabana Centro", "Sopó (Piloto 1)", "25758", 2580, "Pastos / Ganadería / Hortalizas", "Kit Suelo + Kit Aire", 4.9089, -73.9389),
+    ("UDVTA-UBA-12", "Ubaté", "Ubaté (Piloto 2)", "25843", 2556, "Pastos / Ganadería de Leche", "Kit Suelo + Kit Aire", 5.3094, -73.8144),
     ("UDVTA-FAC-01", "Sabana Occidente", "Facatativá", "25269", 2586, "Fresa / Hortalizas", "Gestión climática y adaptación", 4.8143, -74.3547),
     ("UDVTA-MOS-02", "Sabana Occidente", "Mosquera", "25473", 2516, "Lechuga / Espinaca", "Productividad y evidencia", 4.7059, -74.2302),
     ("UDVTA-MAD-03", "Sabana Occidente", "Madrid", "25430", 2554, "Hortalizas / Flores", "Gestión climática y adaptación", 4.7324, -74.2642),
@@ -109,12 +119,12 @@ def vpd_kpa(t_aire, h_aire):
 
 def semaforo(t_aire, h_suelo, ph, vpd, cultivo):
     if t_aire <= 4.0:
-        return "#B91C1C", "rgba(254,242,242,0.95)", "🔴 SEMÁFORO ROJO — ALERTA DE HELADA (KIT AIRE)", f"Temperatura ambiente en {t_aire:.1f} °C con riesgo térmico para {cultivo}. Instalar cobertura térmica preventiva."
+        return "#B91C1C", "rgba(254,242,242,0.97)", "🔴 SEMÁFORO ROJO — ALERTA DE HELADA (KIT AIRE)", f"Temperatura ambiente en {t_aire:.1f} °C con riesgo térmico para {cultivo}. Instalar cobertura térmica preventiva."
     if h_suelo < 35.0:
-        return "#B91C1C", "rgba(254,242,242,0.95)", "🔴 SEMÁFORO ROJO — DÉFICIT HÍDRICO (KIT SUELO)", f"Humedad de suelo en {h_suelo:.1f}% (< 35%). Programar aporte de agua y cobertura vegetal (mulch)."
+        return "#B91C1C", "rgba(254,242,242,0.97)", "🔴 SEMÁFORO ROJO — DÉFICIT HÍDRICO (KIT SUELO)", f"Humedad de suelo en {h_suelo:.1f}% (< 35%). Programar aporte de agua y cobertura vegetal (mulch)."
     if h_suelo > 85.0 or vpd < 0.35 or vpd > 1.45 or not (5.5 <= ph <= 7.2):
-        return "#B45309", "rgba(255,251,235,0.95)", "🟡 SEMÁFORO AMARILLO — VIGILANCIA PREVENTIVA", f"Precaución (Hum. Suelo: {h_suelo:.1f}%, VPD Aire: {vpd} kPa, pH: {ph}). Revisar drenaje, ventilación o fertilización."
-    return "#15803D", "rgba(240,253,244,0.95)", "🟢 SEMÁFORO VERDE — KITS AIRE Y SUELO EN RANGO ÓPTIMO", f"Suelo ({h_suelo:.1f}% hum, pH {ph}) y Aire ({t_aire:.1f} °C, VPD {vpd} kPa) estables para {cultivo}."
+        return "#B45309", "rgba(255,251,235,0.97)", "🟡 SEMÁFORO AMARILLO — VIGILANCIA PREVENTIVA", f"Precaución (Hum. Suelo: {h_suelo:.1f}%, VPD Aire: {vpd} kPa, pH: {ph}). Revisar drenaje, ventilación o fertilización."
+    return "#15803D", "rgba(240,253,244,0.97)", "🟢 SEMÁFORO VERDE — KITS AIRE Y SUELO EN RANGO ÓPTIMO", f"Suelo ({h_suelo:.1f}% hum, pH {ph}) y Aire ({t_aire:.1f} °C, VPD {vpd} kPa) estables para {cultivo}."
 
 
 if "perfil" not in st.session_state:
@@ -125,8 +135,8 @@ if not st.session_state.perfil:
     with c2:
         st.write("<br>", unsafe_allow_html=True)
         st.markdown(
-            """<div style="background:rgba(255,255,255,0.95); border-radius:16px; padding:22px 24px 18px 24px;
-                border:1px solid #CBD5E1; border-top:6px solid #1E7E48; text-align:center; margin-bottom:10px;">
+            """<div style="background:rgba(255,255,255,0.97); border-radius:16px; padding:22px 24px 18px 24px;
+                border:1px solid #CBD5E1; border-top:6px solid #1E7E48; text-align:center; margin-bottom:10px; box-shadow:0 8px 24px rgba(15,41,30,0.08);">
                 <span style="background:#DCFCE7; color:#166534; padding:4px 14px; border-radius:20px; font-weight:700; font-size:0.75rem;">🌱 ESTRATEGIA AGRO PULSO • KITS AIRE & SUELO</span>
                 <h2 style="color:#0F291E; font-weight:800; font-size:1.55rem; margin:10px 0 4px 0;">Red UDVTA Cundinamarca</h2>
                 <p style="color:#475569; font-size:0.88rem; margin:0 0 8px 0;">Unidades Demostrativas y de Validación Tecnológica Agropecuaria</p>
@@ -157,7 +167,7 @@ if "menu" not in st.session_state:
 with st.sidebar:
     etiqueta_rol = "ADMINISTRADOR" if rol == "ADMIN" else "MONITOREO FINCA"
     st.markdown(
-        f"<div style='text-align:center; padding:8px 0;'><h3 style='margin:0;'>🌱 AGRO PULSO</h3>"
+        f"<div style='text-align:center; padding:6px 0;'><h3 style='margin:0;'>🌱 AGRO PULSO</h3>"
         f"<p style='margin:2px 0 4px 0; color:#86EFAC !important; font-size:0.74rem;'>Gobernación de Cundinamarca • OEI</p>"
         f"<span style='background:rgba(255,255,255,0.12); color:#FDE047 !important; padding:1px 9px; border-radius:10px; font-size:0.68rem; font-weight:700;'>By REYXA</span><br><br>"
         f"<b>{nombre}</b><br><span style='background:rgba(234,179,8,0.2); color:#FDE047 !important; padding:2px 10px; border-radius:12px; font-size:0.7rem;'>{etiqueta_rol}</span></div><hr>",
@@ -173,8 +183,12 @@ with st.sidebar:
         fila = df_m[df_m["municipio"] == muni_sel].iloc[0].to_dict()
         cod_est = fila["codigo"]
 
-    kits_activos = st.selectbox("Kits instalados en nodo", ["🌱 Kit Suelo + 🌤️ Kit Aire", "🌱 Solo Kit Suelo", "🌤️ Solo Kit Aire"])
-    st.markdown(f"<div style='background:rgba(255,255,255,0.08); border-left:3px solid #EAB308; padding:10px; border-radius:8px; font-size:0.79rem;'><b>Nodo:</b> {cod_est}<br><b>Altitud:</b> {fila.get('altitud_msnm')} msnm<br><b>Cultivo:</b> {fila.get('cultivo_piloto')}</div><hr>", unsafe_allow_html=True)
+    kits_activos = st.selectbox("Kits instalados en nodo", ["Kit Suelo + Kit Aire", "Solo Kit Suelo", "Solo Kit Aire"])
+    st.markdown(
+        f"<div style='background:rgba(255,255,255,0.09); border-left:3px solid #EAB308; padding:10px; border-radius:8px; font-size:0.79rem; margin-top:6px;'>"
+        f"<b>Nodo:</b> {cod_est}<br><b>Kits activos:</b> {kits_activos}<br><b>Altitud:</b> {fila.get('altitud_msnm')} msnm<br><b>Cultivo:</b> {fila.get('cultivo_piloto')}</div><hr>",
+        unsafe_allow_html=True,
+    )
 
     if rol == "ADMIN":
         for cl, et in [("Monitor UDVTA", "📡 Monitor Kits Aire y Suelo"), ("Laboratorios y Decisiones", "🧪 Laboratorios y Decisiones"), ("Ficha Municipal Offline", "📥 Ficha Municipal Offline"), ("Mapa Red UDVTA", "🗺️ Mapa Red UDVTA"), ("Histórico Agroclimático", "📈 Histórico Agroclimático")]:
@@ -190,8 +204,8 @@ with st.sidebar:
 
 titulo_sup = f"{finca_nom} — {muni_sel} ({cod_est})" if rol == "FINCA" else f"{st.session_state.menu} — {muni_sel} ({cod_est})"
 st.markdown(
-    f"""<div style="background:rgba(255,255,255,0.93); border:1px solid #CBD5E1; border-left:6px solid #1E7E48; border-radius:14px; padding:16px 22px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
-        <div><span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">{kits_activos.upper()}</span>
+    f"""<div style="background:rgba(255,255,255,0.97); border:1px solid #CBD5E1; border-left:6px solid #1E7E48; border-radius:14px; padding:16px 22px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; box-shadow:0 4px 14px rgba(15,41,30,0.05);">
+        <div><span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">🌱🌤️ {kits_activos.upper()}</span>
         <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px; margin-left:6px;">{etiqueta_rol} • {prov_sel.upper()}</span>
         <h2 style="color:#0F291E; font-weight:800; font-size:1.42rem; margin:6px 0 2px 0;">{titulo_sup}</h2>
         <p style="color:#475569; font-size:0.84rem; margin:0;"><b>Cultivo:</b> {fila.get('cultivo_piloto')} &nbsp;|&nbsp; <b>Paquete:</b> {fila.get('paquete_tecnologico')}</p></div>
@@ -205,7 +219,7 @@ if rol == "FINCA" or st.session_state.menu == "Monitor UDVTA":
     ts_act, hs_act, ph_act, tds_act = 17.5, 58.0, 6.4, 490.0
     ta_act, ha_act, lux_act = 18.2, 64.0, 14500.0
     if df.empty:
-        st.info(f"📡 **Estación {cod_est} ({muni_sel}) lista para vinculación en campo.** Mostrando valores de referencia para Kit Suelo y Kit Aire.")
+        st.info(f"📡 **Estación {cod_est} ({muni_sel}) lista para vinculación en campo.** Mostrando valores de referencia para **{kits_activos}**.")
     else:
         u = df.iloc[0]
         try:
@@ -221,18 +235,29 @@ if rol == "FINCA" or st.session_state.menu == "Monitor UDVTA":
 
     vpd = vpd_kpa(ta_act, ha_act)
     cb, cf, ts_sem, tx_sem = semaforo(ta_act, hs_act, ph_act, vpd, fila.get("cultivo_piloto", "el cultivo"))
-    st.markdown(f'<div style="background:{cf}; border-left:6px solid {cb}; padding:14px 18px; border-radius:12px; margin-bottom:16px;"><b style="color:{cb};">{ts_sem}</b><br><span style="color:#1E293B; font-size:0.92rem;">{tx_sem}</span></div>', unsafe_allow_html=True)
+    st.markdown(f'<div style="background:{cf}; border:1px solid {cb}33; border-left:6px solid {cb}; padding:14px 18px; border-radius:12px; margin-bottom:16px;"><b style="color:{cb};">{ts_sem}</b><br><span style="color:#1E293B; font-size:0.92rem;">{tx_sem}</span></div>', unsafe_allow_html=True)
 
     if "Suelo" in kits_activos:
-        st.markdown("#### 🌱 Kit Suelo (Variables Edáficas)")
+        st.markdown(
+            '<div style="background:rgba(255,255,255,0.96); border-left:5px solid #1E7E48; padding:8px 14px; border-radius:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">'
+            '<span style="color:#0F291E; font-weight:800; font-size:0.95rem;">🌱 KIT SUELO — Variables Edáficas (Sonda RS485)</span>'
+            '<span style="background:#DCFCE7; color:#166534; font-size:0.72rem; font-weight:700; padding:2px 10px; border-radius:12px;">INSTALADO</span></div>',
+            unsafe_allow_html=True,
+        )
         s1, s2, s3, s4 = st.columns(4)
         s1.metric("🌡️ Temp. Suelo", f"{ts_act:.1f} °C")
         s2.metric("💧 Humedad Suelo", f"{hs_act:.1f} %")
         s3.metric("🧪 pH Suelo", f"{ph_act:.2f}")
         s4.metric("⚡ Conductividad (TDS)", f"{tds_act:.0f} ppm")
+        st.write("")
 
     if "Aire" in kits_activos:
-        st.markdown("#### 🌤️ Kit Aire (Microclima y Atmósfera)")
+        st.markdown(
+            '<div style="background:rgba(255,255,255,0.96); border-left:5px solid #0284C7; padding:8px 14px; border-radius:8px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">'
+            '<span style="color:#0F291E; font-weight:800; font-size:0.95rem;">🌤️ KIT AIRE — Microclima y Atmósfera</span>'
+            '<span style="background:#E0F2FE; color:#0369A1; font-size:0.72rem; font-weight:700; padding:2px 10px; border-radius:12px;">INSTALADO</span></div>',
+            unsafe_allow_html=True,
+        )
         a1, a2, a3, a4 = st.columns(4)
         a1.metric("🌡️ Temp. Ambiente", f"{ta_act:.1f} °C")
         a2.metric("💨 Humedad Relativa", f"{ha_act:.1f} %")
@@ -242,7 +267,7 @@ if rol == "FINCA" or st.session_state.menu == "Monitor UDVTA":
     st.write("<br>", unsafe_allow_html=True)
     col_izq, col_der = st.columns([1.1, 2.4])
     with col_izq:
-        st.markdown("#### 📥 Reportes de Finca")
+        st.markdown('<div style="background:rgba(255,255,255,0.96); padding:10px 14px; border-radius:10px; margin-bottom:8px;"><b style="color:#0F291E;">📥 Reportes y Estado del Nodo</b></div>', unsafe_allow_html=True)
         st.metric("Estado Telemetría", "En línea" if not df.empty else "En espera", delta=f"{kits_activos} • By REYXA")
         rep_txt = (
             f"INFORME AGRO PULSO - KITS AIRE Y SUELO (By REYXA)\nEstacion: {cod_est} ({muni_sel}) | Fecha: {datetime.now():%Y-%m-%d %H:%M}\n"
@@ -255,14 +280,14 @@ if rol == "FINCA" or st.session_state.menu == "Monitor UDVTA":
         st.download_button("📊 Descargar Datos (.csv)", csv_txt, f"Datos_{cod_est}.csv", "text/csv", use_container_width=True)
     with col_der:
         if rol == "FINCA" and not df.empty:
-            st.markdown(f"#### 📈 Tendencia Kit Suelo & Kit Aire — {muni_sel}")
+            st.markdown(f'<div style="background:rgba(255,255,255,0.96); padding:10px 14px; border-radius:10px; margin-bottom:8px;"><b style="color:#0F291E;">📈 Tendencia Kit Suelo & Kit Aire — {muni_sel}</b></div>', unsafe_allow_html=True)
             df_o = df.sort_values(by="id" if "id" in df.columns else "created_at", ascending=True).reset_index(drop=True)
             df_o["Hora"] = pd.to_datetime(df_o["created_at"]).dt.strftime("%H:%M:%S") if "created_at" in df_o.columns else df_o.index.astype(str)
             cols_g = [c for c in ["temp_suelo", "temp_aire", "humedad_suelo", "humedad_aire"] if c in df_o.columns]
             if cols_g:
                 st.line_chart(df_o[["Hora"] + cols_g].set_index("Hora"))
         else:
-            st.markdown(f"#### 📍 Georreferenciación — {muni_sel}")
+            st.markdown(f'<div style="background:rgba(255,255,255,0.96); padding:10px 14px; border-radius:10px; margin-bottom:8px;"><b style="color:#0F291E;">📍 Georreferenciación — {muni_sel}</b></div>', unsafe_allow_html=True)
             st.map(pd.DataFrame({"lat": [float(fila["lat"])], "lon": [float(fila["lon"])]}), zoom=14, use_container_width=True)
 
 elif st.session_state.menu == "Laboratorios y Decisiones":
