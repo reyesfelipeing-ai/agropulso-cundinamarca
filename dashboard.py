@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(
-    page_title="Agro Pulso | Gobernación de Cundinamarca & OEI",
+    page_title="Agro Pulso | Gobernación de Cundinamarca & OEI • By REYXA",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -57,7 +57,7 @@ st.markdown(
     html, body, [class*="css"] {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
     {CSS_FONDO}
     [data-testid="stHeader"] {{ background: transparent !important; }}
-    .block-container {{ padding-top: 3.2rem !important; padding-bottom: 3.2rem !important; max-width: 1360px; }}
+    .block-container {{ padding-top: 3rem !important; padding-bottom: 3rem !important; max-width: 1360px; }}
 
     [data-testid="stSidebar"] {{
         background: rgba(15, 41, 30, 0.95) !important;
@@ -95,10 +95,10 @@ st.markdown(
         padding: 0.55rem 1.1rem !important; box-shadow: 0 3px 8px rgba(30,126,72,0.25) !important;
     }}
     div[data-testid="stForm"] {{
-        background-color: rgba(255, 255, 255, 0.95) !important;
+        background-color: rgba(255, 255, 255, 0.96) !important;
         backdrop-filter: blur(8px);
         border-radius: 14px; padding: 26px;
-        border: 1px solid #CBD5E1 !important; border-top: 5px solid #1E7E48 !important;
+        border: 1px solid #CBD5E1 !important; border-top: 4px solid #1E7E48 !important;
         box-shadow: 0 12px 28px rgba(15,41,30,0.10);
     }}
 </style>""",
@@ -176,14 +176,17 @@ if "auth" not in st.session_state:
 if not st.session_state.auth:
     _, col2, _ = st.columns([1, 1.35, 1])
     with col2:
-        st.write("<br><br>", unsafe_allow_html=True)
+        st.write("<br>", unsafe_allow_html=True)
         st.markdown(
-            """<div style="background:rgba(255,255,255,0.94); backdrop-filter:blur(8px); border-radius:16px 16px 0 0;
-                padding:22px 24px 14px 24px; border:1px solid #CBD5E1; border-bottom:none; border-top:6px solid #1E7E48; text-align:center;">
-                <span style="background:#DCFCE7; color:#166534; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.75rem;">
-                🌱 ESTRATEGIA AGRO PULSO • KIT BÁSICO SOLAR</span>
+            """<div style="background:rgba(255,255,255,0.95); backdrop-filter:blur(8px); border-radius:16px;
+                padding:22px 24px 18px 24px; border:1px solid #CBD5E1; border-top:6px solid #1E7E48;
+                box-shadow:0 8px 22px rgba(15,41,30,0.08); text-align:center; margin-bottom:10px;">
+                <span style="background:#DCFCE7; color:#166534; padding:4px 14px; border-radius:20px; font-weight:700; font-size:0.75rem; letter-spacing:0.4px;">
+                🌱 ESTRATEGIA AGRO PULSO • KITS</span>
                 <h2 style="color:#0F291E; font-weight:800; font-size:1.55rem; margin:10px 0 4px 0;">Red UDVTA Cundinamarca</h2>
-                <p style="color:#475569; font-size:0.88rem; margin:0;">Unidades Demostrativas y de Validación Tecnológica Agropecuaria</p>
+                <p style="color:#475569; font-size:0.88rem; margin:0 0 8px 0;">Unidades Demostrativas y de Validación Tecnológica Agropecuaria</p>
+                <span style="display:inline-block; background:#0F291E; color:#FDE047; padding:3px 12px; border-radius:12px; font-size:0.72rem; font-weight:700; letter-spacing:0.6px;">
+                By REYXA</span>
             </div>""",
             unsafe_allow_html=True,
         )
@@ -198,6 +201,11 @@ if not st.session_state.auth:
                     st.rerun()
                 else:
                     st.error("Credenciales incorrectas. Verifique con la coordinación técnica.")
+        st.markdown(
+            "<div style='text-align:center; margin-top:10px; color:#334155; font-size:0.78rem;'>"
+            "Extensión Digital Agropecuaria • <b>By REYXA</b></div>",
+            unsafe_allow_html=True,
+        )
     st.stop()
 
 try:
@@ -212,7 +220,8 @@ try:
     with st.sidebar:
         st.markdown(
             f"<div style='text-align:center; padding:8px 0;'><h3 style='margin:0; color:#FFFFFF;'>🌱 AGRO PULSO</h3>"
-            f"<p style='margin:2px 0 8px 0; color:#86EFAC; font-size:0.75rem;'>Gobernación de Cundinamarca • OEI</p>"
+            f"<p style='margin:2px 0 4px 0; color:#86EFAC; font-size:0.74rem;'>Gobernación de Cundinamarca • OEI</p>"
+            f"<span style='display:inline-block; background:rgba(255,255,255,0.1); color:#FDE047; padding:1px 9px; border-radius:10px; font-size:0.68rem; font-weight:700; margin-bottom:8px;'>By REYXA</span><br>"
             f"<span style='color:#FFFFFF; font-weight:700; font-size:0.9rem;'>{nombre_mostrar}</span><br>"
             f"<span style='background:rgba(234,179,8,0.2); color:#FDE047; padding:2px 10px; border-radius:12px; font-size:0.7rem;'>{rol_mostrar}</span></div>",
             unsafe_allow_html=True,
@@ -236,7 +245,7 @@ try:
         st.markdown("<p style='color:#FDE047; font-size:0.72rem; font-weight:700; text-transform:uppercase;'>🧭 Módulos de Gestión</p>", unsafe_allow_html=True)
 
         for clave, etiqueta in [
-            ("Monitor UDVTA", "📡 Monitor Kit Básico UDVTA"),
+            ("Monitor UDVTA", "📡 Monitor Kits UDVTA"),
             ("Laboratorios y Decisiones", "🧪 Laboratorios y Decisiones"),
             ("Ficha Municipal Offline", "📥 Ficha Municipal Offline"),
             ("Mapa Red 15 UDVTA", "🗺️ Mapa Red 15 UDVTA"),
@@ -256,13 +265,19 @@ try:
 
     st.markdown(
         f"""<div style="background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); border:1px solid #CBD5E1;
-            border-left:6px solid #1E7E48; border-radius:14px; padding:16px 22px; margin-bottom:18px;">
-            <div style="display:flex; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                <span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">🟢 KIT BÁSICO SOLAR • MONITOREO EDAFOCLIMÁTICO</span>
-                <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">PROVINCIA {provincia_sel.upper()} • {fila_udvta.get('altitud_msnm','N/A')} MSNM</span>
+            border-left:6px solid #1E7E48; border-radius:14px; padding:16px 22px; margin-bottom:18px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <div style="display:flex; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                    <span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">🟢 KITS • MONITOREO EDAFOCLIMÁTICO</span>
+                    <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">PROVINCIA {provincia_sel.upper()} • {fila_udvta.get('altitud_msnm','N/A')} MSNM</span>
+                </div>
+                <h2 style="color:#0F291E; font-weight:800; font-size:1.45rem; margin:0 0 4px 0;">{st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})</h2>
+                <p style="color:#475569; font-size:0.84rem; margin:0;"><b>Cultivo Piloto:</b> {fila_udvta.get('cultivo_piloto')} &nbsp;|&nbsp; <b>Paquete:</b> {fila_udvta.get('paquete_tecnologico')}</p>
             </div>
-            <h2 style="color:#0F291E; font-weight:800; font-size:1.45rem; margin:0 0 4px 0;">{st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})</h2>
-            <p style="color:#475569; font-size:0.84rem; margin:0;"><b>Cultivo Piloto:</b> {fila_udvta.get('cultivo_piloto')} &nbsp;|&nbsp; <b>Paquete:</b> {fila_udvta.get('paquete_tecnologico')}</p>
+            <div style="background:#0F291E; color:#FDE047; padding:7px 14px; border-radius:10px; font-weight:800; font-size:0.8rem; letter-spacing:0.6px;">
+                By REYXA
+            </div>
         </div>""",
         unsafe_allow_html=True,
     )
@@ -310,7 +325,7 @@ try:
             st.markdown("#### 🧠 Diagnóstico IA")
             est_vpd = "Óptimo (0.4–1.2)" if 0.4 <= vpd_num <= 1.2 else ("Riesgo Fúngico (<0.4)" if vpd_num < 0.4 else "Alta Demanda (>1.2)")
             st.metric("Déficit Presión Vapor (VPD)", f"{vpd_num} kPa", delta=est_vpd)
-            st.metric("Estado Enlace Telemetría", "En línea" if tiene_datos else "En espera", delta="Nodo Solar IP65")
+            st.metric("Estado Enlace Telemetría", "En línea" if tiene_datos else "En espera", delta="Nodo IP65 • By REYXA")
         with col_m:
             st.markdown(f"#### 📍 Georreferenciación UDVTA — {municipio_sel}")
             st.map(pd.DataFrame({"lat": [float(fila_udvta["lat"])], "lon": [float(fila_udvta["lon"])]}), zoom=14, use_container_width=True)
@@ -396,7 +411,7 @@ try:
         with c1:
             st.dataframe(pd.DataFrame([
                 {"Parámetro": "Estación UDVTA", "Valor": codigo_estacion},
-                {"Parámetro": "Hardware", "Valor": "Kit Básico Solar (Solo Monitoreo)"},
+                {"Parámetro": "Hardware", "Valor": "Kits Agro Pulso • By REYXA (Solo Monitoreo)"},
                 {"Parámetro": "Municipio / DANE", "Valor": f"{municipio_sel} ({provincia_sel}) • {fila_udvta.get('codigo_dane')}"},
                 {"Parámetro": "Altitud", "Valor": f"{fila_udvta.get('altitud_msnm')} m.s.n.m."},
                 {"Parámetro": "Cultivo Piloto", "Valor": str(fila_udvta.get("cultivo_piloto"))},
@@ -405,7 +420,7 @@ try:
             ]), use_container_width=True, hide_index=True)
         with c2:
             txt_ficha = (
-                f"ESTRATEGIA AGRO PULSO - GOBERNACION DE CUNDINAMARCA & OEI\nEstacion: {codigo_estacion} (Kit Basico Solar)\n"
+                f"ESTRATEGIA AGRO PULSO - GOBERNACION DE CUNDINAMARCA & OEI (By REYXA)\nEstacion: {codigo_estacion} (Kits de Monitoreo)\n"
                 f"Municipio: {municipio_sel} ({provincia_sel}) | Altitud: {fila_udvta.get('altitud_msnm')} msnm\n"
                 f"Cultivo: {fila_udvta.get('cultivo_piloto')}\nNota: Validar ajustes agronomicos con facilitador UDVTA o UMATA.\n"
             )
