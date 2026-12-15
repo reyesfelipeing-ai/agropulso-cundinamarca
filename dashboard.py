@@ -11,22 +11,36 @@ import streamlit as st
 
 # --- CONFIGURACIÓN DE PÁGINA ---
 st.set_page_config(
-    page_title="Agro Pulso | Red UDVTA Cundinamarca",
+    page_title="Agro Pulso | Gobernación de Cundinamarca • Red UDVTA",
     page_icon="🌱",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# --- ESTILOS CSS INSTITUCIONALES (AGRO PULSO) ---
+# --- ESTILOS CSS INSTITUCIONALES (AGRO PULSO + GOBERNACIÓN DE CUNDINAMARCA) ---
 st.markdown(
     """<style>
-    .stApp { background-color: #EFF4F0 !important; }
-    .block-container { padding-top: 3.4rem !important; padding-bottom: 2rem !important; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    /* BANNER IZQUIERDO INSTITUCIONAL */
-    [data-testid="stSidebar"] { background-color: #16281E !important; }
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-    /* TEXTO CLARO LEGIBLE EN TODA LA BARRA LATERAL */
+    .stApp {
+        background-color: #F2F6F4 !important;
+    }
+    .block-container {
+        padding-top: 2.8rem !important;
+        padding-bottom: 2.5rem !important;
+        max-width: 1380px;
+    }
+
+    /* BARRA LATERAL INSTITUCIONAL */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #0F291E 0%, #163829 100%) !important;
+        border-right: 1px solid #234E3B;
+    }
+
     [data-testid="stSidebar"] h1,
     [data-testid="stSidebar"] h2,
     [data-testid="stSidebar"] h3,
@@ -34,57 +48,141 @@ st.markdown(
     [data-testid="stSidebar"] span,
     [data-testid="stSidebar"] label,
     [data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] {
-        color: #E8F1EC !important;
+        color: #ECFDF5 !important;
     }
 
-    /* BOTONES DEL SIDEBAR PLANOS */
+    /* SELECTBOXES EN SIDEBAR */
+    [data-testid="stSidebar"] div[data-baseweb="select"] > div {
+        background-color: #1D4634 !important;
+        border-color: #2E6B50 !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
+    }
+
+    /* BOTONES DEL SIDEBAR */
     [data-testid="stSidebar"] div.stButton > button {
-        background-color: transparent !important;
-        color: #CBD5E1 !important;
+        background-color: rgba(255, 255, 255, 0.04) !important;
+        color: #D1FAE5 !important;
         width: 100% !important;
         text-align: left !important;
-        border: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
         box-shadow: none !important;
-        border-radius: 6px !important;
-        padding: 8px 10px !important;
+        border-radius: 8px !important;
+        padding: 9px 12px !important;
+        font-weight: 500 !important;
+        transition: all 0.2s ease;
     }
     [data-testid="stSidebar"] div.stButton > button:hover {
-        background-color: #243E30 !important;
+        background-color: #1E7E48 !important;
+        border-color: #34D399 !important;
         color: #FFFFFF !important;
+        transform: translateX(2px);
     }
 
-    /* TARJETAS KPI */
+    /* TARJETAS KPI ELEVADAS */
     div[data-testid="stMetric"] {
         background: #FFFFFF;
-        border-left: 5px solid #1E7E48;
-        padding: 15px;
-        border-radius: 8px;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        border: 1px solid #E2E8F0;
+        border-top: 4px solid #1E7E48;
+        padding: 16px 18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(15, 41, 30, 0.05);
+    }
+    div[data-testid="stMetric"] label {
+        color: #475569 !important;
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+    }
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
+        color: #0F291E !important;
+        font-weight: 800 !important;
     }
 
-    /* BOTONES VERDES INSTITUCIONALES */
+    /* BOTONES PRIMARIOS */
     .main div.stButton > button, div.stFormSubmitButton > button, div.stDownloadButton > button {
-        background-color: #1E7E48 !important;
-        color: white !important;
-        border-radius: 6px !important;
+        background: linear-gradient(135deg, #1E7E48 0%, #155E35 100%) !important;
+        color: #FFFFFF !important;
+        border-radius: 8px !important;
         border: none !important;
         font-weight: 600 !important;
+        padding: 0.55rem 1.1rem !important;
+        box-shadow: 0 3px 8px rgba(30, 126, 72, 0.25) !important;
+        transition: all 0.2s ease;
     }
     .main div.stButton > button:hover, div.stFormSubmitButton > button:hover, div.stDownloadButton > button:hover {
-        background-color: #145A32 !important;
-        color: white !important;
+        background: linear-gradient(135deg, #166534 0%, #0F3D24 100%) !important;
+        box-shadow: 0 5px 14px rgba(22, 101, 52, 0.35) !important;
     }
 
+    /* FORMULARIOS */
     div[data-testid="stForm"] {
         background-color: #FFFFFF !important;
-        border-radius: 12px;
-        padding: 24px;
+        border-radius: 14px;
+        padding: 26px;
+        border: 1px solid #E2E8F0 !important;
         border-top: 5px solid #1E7E48 !important;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        box-shadow: 0 10px 25px rgba(15, 41, 30, 0.07);
     }
 </style>""",
     unsafe_allow_html=True,
 )
+
+
+# --- UTILIDAD PARA DETECTAR LOGOS EN CUALQUIER FORMATO (.png, .jpg, .jpeg, .webp) ---
+@st.cache_data(ttl=300)
+def obtener_logo_base64(nombres_base):
+    carpetas = ["", "assets/", "img/", "imagenes/"]
+    extensiones = [".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG"]
+    for nombre in nombres_base:
+        for carpeta in carpetas:
+            for ext in extensiones:
+                ruta = f"{carpeta}{nombre}{ext}"
+                if os.path.exists(ruta):
+                    with open(ruta, "rb") as f:
+                        b64 = base64.b64encode(f.read()).decode()
+                    ext_low = ext.lower()
+                    mime = (
+                        "image/jpeg"
+                        if ext_low in [".jpg", ".jpeg"]
+                        else ("image/webp" if ext_low == ".webp" else "image/png")
+                    )
+                    return b64, mime
+    return None, None
+
+
+LOGO_AGRO_B64, LOGO_AGRO_MIME = obtener_logo_base64(
+    ["logo_agropulso", "agropulso", "logo_agro_pulso"]
+)
+LOGO_GOB_B64, LOGO_GOB_MIME = obtener_logo_base64(
+    ["logo_gobernacion", "logo_cundinamarca", "gobernacion", "cundinamarca"]
+)
+
+
+def render_html_logos(altura_px=54, modo_compacto=False):
+    """Genera la cabecera co-brandeada Agro Pulso + Gobernación de Cundinamarca."""
+    img_agro = (
+        f'<img src="data:{LOGO_AGRO_MIME};base64,{LOGO_AGRO_B64}" '
+        f'style="height:{altura_px}px; width:auto; object-fit:contain;">'
+        if LOGO_AGRO_B64
+        else '<span style="background:#1E7E48; color:#FFF; padding:6px 12px; border-radius:8px; font-weight:800; font-size:0.85rem;">🌱 AGRO PULSO</span>'
+    )
+
+    img_gob = (
+        f'<img src="data:{LOGO_GOB_MIME};base64,{LOGO_GOB_B64}" '
+        f'style="height:{altura_px}px; width:auto; object-fit:contain;">'
+        if LOGO_GOB_B64
+        else '<span style="background:#0F291E; color:#FACC15; padding:6px 12px; border-radius:8px; font-weight:700; font-size:0.8rem; border:1px solid #FACC15;">🏛️ GOBERNACIÓN DE CUNDINAMARCA</span>'
+    )
+
+    gap = "12px" if modo_compacto else "22px"
+    return (
+        f'<div style="display:flex; align-items:center; justify-content:center; gap:{gap}; flex-wrap:wrap;">'
+        f"{img_agro}"
+        f'<div style="width:1.5px; height:{int(altura_px * 0.75)}px; background-color:#CBD5E1;"></div>'
+        f"{img_gob}"
+        f"</div>"
+    )
+
 
 # --- CATÁLOGO DE RESPALDO (15 UDVTA CUNDINAMARCA) ---
 CATALOGO_RESPALDO = [
@@ -149,46 +247,69 @@ def calcular_vpd(temp_c, hum_rel):
     return round(max(0.0, es - ea), 2)
 
 
-# --- AUTENTICACIÓN (LOGIN DIRECTO SIN CONTENEDOR VACÍO) ---
+def evaluar_semaforo_kit_basico(temp_c, hum_rel, ph_val, vpd_val, cultivo):
+    """Clasifica el estado del lote en Semáforo Verde / Amarillo / Rojo para extensión rural."""
+    if temp_c <= 4.0:
+        return (
+            "#B91C1C",
+            "#FEF2F2",
+            "🔴 SEMÁFORO ROJO — ALERTA TEMPRANA DE HELADA",
+            f"Temperatura en {temp_c:.1f} °C con riesgo térmico para {cultivo}. "
+            "Acción sugerida: instalar cobertura térmica o barreras preventivas antes de la madrugada.",
+        )
+    if hum_rel < 35.0:
+        return (
+            "#B91C1C",
+            "#FEF2F2",
+            "🔴 SEMÁFORO ROJO — DÉFICIT HÍDRICO EN SUELO",
+            f"Humedad edáfica en {hum_rel:.1f}% (por debajo del umbral crítico del 35%). "
+            "Acción sugerida: programar aporte de agua y aplicar cobertura vegetal (mulch) para conservar humedad.",
+        )
+    if hum_rel > 85.0 or vpd_val < 0.35 or vpd_val > 1.45 or not (5.5 <= ph_val <= 7.2):
+        return (
+            "#B45309",
+            "#FFFBEB",
+            "🟡 SEMÁFORO AMARILLO — VIGILANCIA PREVENTIVA",
+            f"Parámetros en zona de precaución (Hum: {hum_rel:.1f}%, VPD: {vpd_val} kPa, pH: {ph_val}). "
+            "Acción sugerida: revisar drenaje/ventilación foliar o ajustar manejo de fertilización.",
+        )
+    return (
+        "#15803D",
+        "#F0FDF4",
+        "🟢 SEMÁFORO VERDE — CONDICIONES EDAFOCLIMÁTICAS ÓPTIMAS",
+        f"Humedad ({hum_rel:.1f}%), temperatura ({temp_c:.1f} °C) y VPD ({vpd_val} kPa) en rango estable para {cultivo}. "
+        "Mantener monitoreo habitual en la parcela demostrativa.",
+    )
+
+
+# --- PANTALLA DE INICIO DE SESIÓN INSTITUCIONAL ---
 if "auth" not in st.session_state:
     st.session_state.auth = False
     st.session_state.usuario_actual = None
 
 if not st.session_state.auth:
-    col1, col2, col3 = st.columns([1, 1.2, 1])
+    col1, col2, col3 = st.columns([1, 1.35, 1])
     with col2:
         st.write("<br>", unsafe_allow_html=True)
 
-        if os.path.exists("logo_agropulso.png"):
-            with open("logo_agropulso.png", "rb") as f:
-                encoded_logo = base64.b64encode(f.read()).decode()
-            st.markdown(
-                '<div style="text-align: center; margin-bottom: 12px;">'
-                f'<img src="data:image/png;base64,{encoded_logo}" width="160"'
-                ' style="display: block; margin: 0 auto; border-radius: 10px;">'
-                "</div>",
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                """
-                <div style="text-align: center; margin-bottom: 8px;">
-                    <span style="background-color: #1E7E48; color: white; padding: 6px 16px;
-                    border-radius: 20px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;">
-                    🌱 ESTRATEGIA AGRO PULSO
-                    </span>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
+        # Tarjeta Superior Institucional con Logos de Agro Pulso y Gobernación
         st.markdown(
-            "<h2 style='text-align: center; color: #16281E; margin-bottom: 4px;'>Red UDVTA Cundinamarca</h2>",
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            "<p style='text-align: center; color: #475569; font-size: 0.92rem;'>"
-            "Unidades Demostrativas y de Validación Tecnológica Agropecuaria • Extensión Digital</p>",
+            f"""
+            <div style="background:#FFFFFF; border-radius:16px 16px 0 0; padding:22px 24px 16px 24px;
+                        border:1px solid #E2E8F0; border-bottom:none;
+                        border-top:6px solid #1E7E48; box-shadow:0 8px 20px rgba(15,41,30,0.06);
+                        text-align:center;">
+                <div style="height:4px; width:80px; background:linear-gradient(90deg, #1E7E48, #EAB308);
+                            margin:0 auto 14px auto; border-radius:4px;"></div>
+                {render_html_logos(altura_px=62, modo_compacto=False)}
+                <h2 style="color:#0F291E; font-weight:800; font-size:1.55rem; margin:14px 0 4px 0;">
+                    Red UDVTA Cundinamarca
+                </h2>
+                <p style="color:#475569; font-size:0.88rem; margin:0;">
+                    Unidades Demostrativas y de Validación Tecnológica Agropecuaria • <b>Kit Básico Solar</b>
+                </p>
+            </div>
+            """,
             unsafe_allow_html=True,
         )
 
@@ -200,7 +321,7 @@ if not st.session_state.auth:
                 "Código de Acceso", type="password", value="agropulso2026"
             )
             submit = st.form_submit_button(
-                "Ingresar a Agro Pulso", use_container_width=True
+                "Ingresar a la Plataforma Agro Pulso", use_container_width=True
             )
 
             if submit:
@@ -208,12 +329,6 @@ if not st.session_state.auth:
                 if user_data:
                     st.session_state.auth = True
                     st.session_state.usuario_actual = user_data
-
-                    if user_data.get("tipo_cliente") in ["GOBERNACION_B2G", "ASOCIATIVO"]:
-                        st.session_state["modo_operacion"] = "🤝 Gestión Hídrica Asociativa"
-                    else:
-                        st.session_state["modo_operacion"] = "🌱 Estación UDVTA (Parcela)"
-
                     st.rerun()
                 else:
                     st.error(
@@ -221,13 +336,16 @@ if not st.session_state.auth:
                     )
 
         st.markdown(
-            "<p style='text-align: center; color: #64748B; font-size: 0.78rem; margin-top: 12px;'>"
-            "Convenio de Cooperación • OEI & Gobernación de Cundinamarca</p>",
+            """
+            <div style="text-align:center; margin-top:14px; color:#64748B; font-size:0.78rem;">
+                Estrategia de Extensión Digital Agropecuaria • <b>Gobernación de Cundinamarca & OEI</b>
+            </div>
+            """,
             unsafe_allow_html=True,
         )
     st.stop()
 
-# --- BLOQUE PRINCIPAL PROTEGIDO CONTRA ERRORES SILENCIOSOS ---
+# --- BLOQUE PRINCIPAL DE LA APLICACIÓN ---
 try:
     df_udvtas = cargar_estaciones_udvta()
 
@@ -242,26 +360,30 @@ try:
         nombre_mostrar = "Facilitador Agro Pulso"
         rol_mostrar = "FACILITADOR_UDVTA"
 
-    # --- BANNER IZQUIERDO INSTITUCIONAL (SIDEBAR) ---
+    # --- BARRA LATERAL IZQUIERDA (SIDEBAR) ---
     with st.sidebar:
-        if os.path.exists("logo_agropulso.png"):
-            st.image("logo_agropulso.png", width=150)
-        else:
-            st.markdown(
-                "<h2 style='text-align: center; color: #FFFFFF; margin-bottom: 0;'>🌱 AGRO PULSO</h2>"
-                "<p style='text-align: center; color: #86EFAC; font-size: 0.75rem;'>CUNDINAMARCA • OEI</p>",
-                unsafe_allow_html=True,
-            )
-
+        # Contenedor blanco superior para resaltar los logos institucionales
         st.markdown(
-            f"<p style='text-align: center; color: #A7F3D0; font-size: 0.85rem; margin-top: 8px;'>"
-            f"<b>{nombre_mostrar}</b><br><span style='font-size: 0.75rem;'>{rol_mostrar}</span></p>",
+            f"""
+            <div style="background:#FFFFFF; border-radius:12px; padding:12px 10px; margin-bottom:10px;
+                        border-bottom:4px solid #EAB308; box-shadow:0 4px 10px rgba(0,0,0,0.18);">
+                {render_html_logos(altura_px=42, modo_compacto=True)}
+            </div>
+            """,
             unsafe_allow_html=True,
         )
-        st.markdown("---")
 
         st.markdown(
-            "<p style='color: #86EFAC; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;'>"
+            f"<div style='text-align:center; padding:4px 0 8px 0;'>"
+            f"<span style='color:#FFFFFF; font-weight:700; font-size:0.9rem;'>{nombre_mostrar}</span><br>"
+            f"<span style='background:rgba(234,179,8,0.18); color:#FDE047; padding:2px 10px; "
+            f"border-radius:12px; font-size:0.7rem; font-weight:600;'>{rol_mostrar}</span></div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown("<hr style='margin:8px 0; border-color:#234E3B;'>", unsafe_allow_html=True)
+
+        st.markdown(
+            "<p style='color:#FDE047; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;'>"
             "📍 Territorio UDVTA (15 Sedes)</p>",
             unsafe_allow_html=True,
         )
@@ -276,330 +398,176 @@ try:
         codigo_estacion = fila_udvta["codigo"]
 
         st.markdown(
-            f"<div style='background-color: #243E30; padding: 10px; border-radius: 6px; font-size: 0.8rem;'>"
-            f"<b>Estación:</b> {codigo_estacion}<br>"
+            f"<div style='background-color:rgba(255,255,255,0.07); border-left:3px solid #EAB308; "
+            f"padding:10px 12px; border-radius:8px; font-size:0.79rem; margin-top:6px;'>"
+            f"<b>Nodo:</b> {codigo_estacion}<br>"
             f"<b>DANE / Altitud:</b> {fila_udvta.get('codigo_dane', 'N/A')} • {fila_udvta.get('altitud_msnm', 'N/A')} msnm<br>"
             f"<b>Cultivo:</b> {fila_udvta.get('cultivo_piloto', 'General')}</div>",
             unsafe_allow_html=True,
         )
-        st.markdown("---")
+        st.markdown("<hr style='margin:12px 0; border-color:#234E3B;'>", unsafe_allow_html=True)
 
         st.markdown(
-            "<p style='color: #86EFAC; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;'>"
-            "⚙️ Enfoque de Gestión</p>",
+            "<p style='color:#FDE047; font-size:0.72rem; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:6px;'>"
+            "🧭 Módulos de Gestión</p>",
             unsafe_allow_html=True,
         )
 
-        modo_defecto = (
-            1
-            if st.session_state.get("modo_operacion") == "🤝 Gestión Hídrica Asociativa"
-            else 0
-        )
-        modo_sel = st.radio(
-            "Modo de Vista:",
-            ["🌱 Estación UDVTA (Parcela)", "🤝 Gestión Hídrica Asociativa"],
-            index=modo_defecto,
-            key="modo_operacion",
-            label_visibility="collapsed",
-        )
-        st.markdown("---")
+        nav_items = [
+            ("Monitor UDVTA", "📡 Monitor Kit Básico UDVTA"),
+            ("Laboratorios y Decisiones", "🧪 Laboratorios y Decisiones"),
+            ("Ficha Municipal Offline", "📥 Ficha Municipal Offline"),
+            ("Mapa Red 15 UDVTA", "🗺️ Mapa Red 15 UDVTA"),
+            ("Histórico Agroclimático", "📈 Histórico Agroclimático"),
+        ]
+        for clave_menu, etiqueta_btn in nav_items:
+            prefijo = "▸ " if st.session_state.menu_activo == clave_menu else ""
+            if st.button(f"{prefijo}{etiqueta_btn}", use_container_width=True):
+                st.session_state.menu_activo = clave_menu
+                st.rerun()
 
-        st.markdown(
-            "<p style='color: #86EFAC; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;'>"
-            "🧭 Módulos Agro Pulso</p>",
-            unsafe_allow_html=True,
-        )
-        if st.button("📡 Monitor Estación UDVTA", use_container_width=True):
-            st.session_state.menu_activo = "Monitor UDVTA"
-            st.rerun()
-        if st.button("🧪 Laboratorios y Decisiones", use_container_width=True):
-            st.session_state.menu_activo = "Laboratorios y Decisiones"
-            st.rerun()
-        if st.button("📥 Ficha Municipal Offline", use_container_width=True):
-            st.session_state.menu_activo = "Ficha Municipal Offline"
-            st.rerun()
-        if st.button("🗺️ Mapa Red 15 UDVTA", use_container_width=True):
-            st.session_state.menu_activo = "Mapa Red 15 UDVTA"
-            st.rerun()
-        if st.button("📊 Balance Hídrico e Impacto", use_container_width=True):
-            st.session_state.menu_activo = "Balance Hídrico e Impacto"
-            st.rerun()
-        if st.button("📋 Bitácora de Actuaciones", use_container_width=True):
-            st.session_state.menu_activo = "Bitácora de Actuaciones"
-            st.rerun()
-
-        st.markdown("---")
+        st.markdown("<hr style='margin:12px 0; border-color:#234E3B;'>", unsafe_allow_html=True)
         auto_refresh = st.checkbox("🔄 Telemetría en vivo (8s)", value=False)
         if st.button("🚪 Cerrar Sesión", use_container_width=True):
             st.session_state.auth = False
             st.session_state.usuario_actual = None
             st.rerun()
 
-    # --- CONSULTA DE ESTADO DE VÁLVULA ---
-    def obtener_estado_valvula(estacion):
-        try:
-            res = (
-                supabase.table("comandos_riego")
-                .select("*")
-                .eq("dispositivo", estacion)
-                .order("id", desc=True)
-                .limit(1)
-                .execute()
-            )
-            if res.data and len(res.data) > 0:
-                return res.data[0]
-        except Exception:
-            pass
-        return None
-
-    cmd_ultimo = obtener_estado_valvula(codigo_estacion)
-    estado_valvula = "CERRADA"
-    if (
-        cmd_ultimo
-        and cmd_ultimo.get("accion") == "ABRIR_RIEGO"
-        and cmd_ultimo.get("estado") == "EJECUTADO"
-    ):
-        estado_valvula = "ABIERTA"
-
-    # --- ENCABEZADO Y CONTROL REMOTO ---
-    es_asociativo = st.session_state.get("modo_operacion") == "🤝 Gestión Hídrica Asociativa"
-    col_head1, col_head2 = st.columns([2.5, 1.5])
-
-    with col_head1:
-        titulo_modulo = (
-            f"Distrito Hídrico Asociativo — {municipio_sel}"
-            if es_asociativo and st.session_state.menu_activo == "Monitor UDVTA"
-            else f"{st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})"
-        )
-        st.markdown(
-            f"<h2 style='color: #16281E; margin-bottom: 2px;'>{titulo_modulo}</h2>",
-            unsafe_allow_html=True,
-        )
-        st.caption(
-            f"Provincia: {provincia_sel} | Cultivo: {fila_udvta.get('cultivo_piloto')} | "
-            f"Paquete: {fila_udvta.get('paquete_tecnologico')}"
-        )
-        if estado_valvula == "ABIERTA":
-            st.markdown(
-                "<b>Actuador Hidráulico:</b> <span style='color: #1E7E48; font-weight: bold;'>🟢 RIEGO ACTIVO (VÁLVULA ABIERTA)</span>",
-                unsafe_allow_html=True,
-            )
-        else:
-            st.markdown(
-                "<b>Actuador Hidráulico:</b> <span style='color: #64748B; font-weight: bold;'>🔴 EN ESPERA (VÁLVULA CERRADA)</span>",
-                unsafe_allow_html=True,
-            )
-
-    with col_head2:
-        col_b1, col_b2 = st.columns(2)
-        with col_b1:
-            if st.button("⚡ ACTIVAR RIEGO", use_container_width=True):
-                try:
-                    comando_data = {
-                        "dispositivo": f"ASOC_{municipio_sel.upper()}" if es_asociativo else codigo_estacion,
-                        "accion": "ABRIR_RIEGO",
-                        "duracion_min": 30,
-                        "estado": "PENDIENTE",
-                        "usuario_solicitante": (
-                            usuario_actual.get("email", "coordinacion@agropulso.org")
-                            if isinstance(usuario_actual, dict)
-                            else "coordinacion@agropulso.org"
-                        ),
-                    }
-                    supabase.table("comandos_riego").insert(comando_data).execute()
-                    st.success(f"Orden enviada a {codigo_estacion}.")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error: {e}")
-
-        with col_b2:
-            if st.button("🔒 DETENER RIEGO", use_container_width=True):
-                try:
-                    comando_data = {
-                        "dispositivo": f"ASOC_{municipio_sel.upper()}" if es_asociativo else codigo_estacion,
-                        "accion": "CERRAR_RIEGO",
-                        "duracion_min": 0,
-                        "estado": "PENDIENTE",
-                        "usuario_solicitante": (
-                            usuario_actual.get("email", "coordinacion@agropulso.org")
-                            if isinstance(usuario_actual, dict)
-                            else "coordinacion@agropulso.org"
-                        ),
-                    }
-                    supabase.table("comandos_riego").insert(comando_data).execute()
-                    st.warning(f"Orden de cierre enviada a {codigo_estacion}.")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error: {e}")
-
-    st.markdown("---")
+    # --- BANNER SUPERIOR INSTITUCIONAL EN EL ÁREA PRINCIPAL ---
+    st.markdown(
+        f"""
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:6px solid #1E7E48;
+                    border-radius:14px; padding:16px 22px; margin-bottom:18px;
+                    box-shadow:0 4px 14px rgba(15,41,30,0.05);
+                    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                    <span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem;
+                                 padding:3px 10px; border-radius:20px; letter-spacing:0.4px;">
+                        🟢 KIT BÁSICO SOLAR • MONITOREO EDAFOCLIMÁTICO
+                    </span>
+                    <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem;
+                                 padding:3px 10px; border-radius:20px;">
+                        PROVINCIA {provincia_sel.upper()} • {fila_udvta.get('altitud_msnm', 'N/A')} MSNM
+                    </span>
+                </div>
+                <h2 style="color:#0F291E; font-weight:800; font-size:1.45rem; margin:0 0 4px 0;">
+                    {st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})
+                </h2>
+                <p style="color:#475569; font-size:0.84rem; margin:0;">
+                    <b>Cultivo Piloto:</b> {fila_udvta.get('cultivo_piloto')} &nbsp;|&nbsp;
+                    <b>Paquete:</b> {fila_udvta.get('paquete_tecnologico')}
+                </p>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:8px 14px;">
+                {render_html_logos(altura_px=44, modo_compacto=True)}
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     # ==============================================================================
-    # VISTA 1: MONITOR ESTACIÓN UDVTA
+    # VISTA 1: MONITOR ESTACIÓN UDVTA (KIT BÁSICO + SEMÁFORO + CÁPSULA IA)
     # ==============================================================================
     if st.session_state.menu_activo == "Monitor UDVTA":
-        if es_asociativo:
-            kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-            kpi1.metric("💧 Vol. Reservorio", "4,250 m³", delta="85% Capacidad")
-            kpi2.metric("👨‍🌾 Familias Beneficiadas", "12 Predios", delta=municipio_sel)
-            kpi3.metric("⛽ Combustible Evitado", "320 Galones", delta="Bombeo Solar")
-            kpi4.metric("⚡ Generación Nodo", "18.5 kWh/día", delta="100% Fotovoltaico")
+        df = get_db_supabase("lecturas_sensores", 50, estacion_codigo=codigo_estacion)
 
-            st.write("<br>", unsafe_allow_html=True)
-            col_turnos, col_mapa_b2g = st.columns([1.5, 1])
+        humedad_actual = 58.0
+        temp_actual = 18.2
+        ph_actual = 6.4
+        tiene_datos_reales = not df.empty
 
-            with col_turnos:
-                st.markdown(f"### 📋 Turnos Hídricos Asociativos — {municipio_sel}")
-
-                with st.expander("➕ Asignar Nuevo Turno en Laboratorio Práctico", expanded=False):
-                    with st.form("form_nuevo_turno"):
-                        col_f1, col_f2 = st.columns(2)
-                        with col_f1:
-                            familia_predio = st.text_input("Predio / Productor", placeholder="Ej: Finca La Esperanza")
-                            vereda = st.text_input("Vereda / Sector", value="Sector Central")
-                        with col_f2:
-                            volumen_m3 = st.number_input("Cuota Asignada (m³)", min_value=5, max_value=200, value=35)
-                            estado_inicial = st.selectbox("Estado del Turno", ["PROGRAMADO", "EN_CURSO", "FINALIZADO"])
-
-                        btn_guardar_turno = st.form_submit_button("💾 Registrar Turno en Nube", use_container_width=True)
-
-                        if btn_guardar_turno:
-                            if familia_predio.strip():
-                                try:
-                                    nuevo_turno = {
-                                        "familia_predio": familia_predio.strip(),
-                                        "vereda": vereda.strip(),
-                                        "volumen_m3_asignado": volumen_m3,
-                                        "volumen_m3_usado": 0.0,
-                                        "estado": estado_inicial,
-                                        "finca_id": codigo_estacion,
-                                    }
-                                    supabase.table("turnos_riego").insert(nuevo_turno).execute()
-                                    st.success(f"¡Turno guardado para {familia_predio}!")
-                                    time.sleep(1)
-                                    st.rerun()
-                                except Exception as e:
-                                    st.error(f"Error guardando turno: {e}")
-                            else:
-                                st.warning("Por favor ingresa el nombre del predio o productor.")
-
-                df_turnos = get_db_supabase("turnos_riego", 50)
-                if not df_turnos.empty and "finca_id" in df_turnos.columns:
-                    df_turnos_est = df_turnos[df_turnos["finca_id"] == codigo_estacion]
-                else:
-                    df_turnos_est = df_turnos
-
-                if not df_turnos_est.empty and "familia_predio" in df_turnos_est.columns:
-                    cols_turnos = [
-                        c for c in ["familia_predio", "vereda", "volumen_m3_asignado", "volumen_m3_usado", "estado"]
-                        if c in df_turnos_est.columns
-                    ]
-                    df_mostrar = df_turnos_est[cols_turnos].rename(columns={
-                        "familia_predio": "Predio / Productor",
-                        "vereda": "Vereda",
-                        "volumen_m3_asignado": "Cuota (m³)",
-                        "volumen_m3_usado": "Usado (m³)",
-                        "estado": "Estado",
-                    })
-                    st.dataframe(df_mostrar, use_container_width=True, hide_index=True)
-                else:
-                    st.info(f"Aún no hay turnos registrados para {codigo_estacion}. Usa el formulario superior para crear el primero.")
-
-            with col_mapa_b2g:
-                st.markdown(f"### 🗺️ Ubicación {municipio_sel}")
-                df_mapa = pd.DataFrame({
-                    "lat": [float(fila_udvta["lat"]), float(fila_udvta["lat"]) + 0.003],
-                    "lon": [float(fila_udvta["lon"]), float(fila_udvta["lon"]) + 0.003],
-                })
-                st.map(df_mapa, zoom=13, use_container_width=True)
-
+        if not tiene_datos_reales:
+            st.info(
+                f"📡 **Estación {codigo_estacion} ({municipio_sel}) lista para vinculación en campo.** "
+                "Aún no registra paquetes de telemetría propios; mostrando valores de referencia."
+            )
+            temp_val, hum_val, ph_val, tds_val = ("18.2 °C", "58.0 %", "6.4", "490 ppm")
         else:
-            df = get_db_supabase("lecturas_sensores", 50, estacion_codigo=codigo_estacion)
+            ultimo = df.iloc[0]
+            val_t = ultimo.get("temp_suelo", ultimo.get("temperatura", "N/A"))
+            val_h = ultimo.get("humedad_aire", ultimo.get("humedad_suelo", "N/A"))
+            val_p = ultimo.get("ph", 6.5)
+            val_tds = ultimo.get("tds", 520)
 
-            humedad_actual = 58.0
-            temp_actual = 18.2
+            temp_val = f"{val_t} °C" if val_t != "N/A" else "N/A"
+            hum_val = f"{val_h} %" if val_h != "N/A" else "N/A"
+            ph_val = f"{val_p}"
+            tds_val = f"{val_tds} ppm"
 
-            if df.empty:
-                st.info(
-                    f"📡 **Estación {codigo_estacion} ({municipio_sel}) lista para vinculación en campo.** "
-                    "Aún no registra paquetes de telemetría propios; mostrando valores de referencia."
-                )
-                temp_val, hum_val, ph_val, tds_val = ("18.2 °C", "58.0 %", "6.4", "490 ppm")
-            else:
-                ultimo = df.iloc[0]
-                val_t = ultimo.get("temp_suelo", ultimo.get("temperatura", "N/A"))
-                val_h = ultimo.get("humedad_aire", ultimo.get("humedad_suelo", "N/A"))
-                val_p = ultimo.get("ph", 6.5)
-                val_tds = ultimo.get("tds", 520)
+            try:
+                humedad_actual = float(val_h)
+            except (ValueError, TypeError):
+                humedad_actual = 58.0
 
-                temp_val = f"{val_t} °C" if val_t != "N/A" else "N/A"
-                hum_val = f"{val_h} %" if val_h != "N/A" else "N/A"
-                ph_val = f"{val_p}"
-                tds_val = f"{val_tds} ppm"
+            try:
+                temp_actual = float(val_t)
+            except (ValueError, TypeError):
+                temp_actual = 18.2
 
-                try:
-                    humedad_actual = float(val_h)
-                except (ValueError, TypeError):
-                    humedad_actual = 58.0
+            try:
+                ph_actual = float(val_p)
+            except (ValueError, TypeError):
+                ph_actual = 6.5
 
-                try:
-                    temp_actual = float(val_t)
-                except (ValueError, TypeError):
-                    temp_actual = 18.2
+        vpd_num = calcular_vpd(temp_actual, humedad_actual)
+        vpd_val = f"{vpd_num} kPa"
 
-            vpd_num = calcular_vpd(temp_actual, humedad_actual)
-            vpd_val = f"{vpd_num} kPa"
+        # SEMÁFORO AGROCLIMÁTICO Y RECOMENDACIÓN TÉCNICA
+        color_borde, color_fondo, titulo_sem, texto_sem = evaluar_semaforo_kit_basico(
+            temp_actual, humedad_actual, ph_actual, vpd_num, fila_udvta.get("cultivo_piloto", "el cultivo")
+        )
+        st.markdown(
+            f"""
+            <div style="background-color:{color_fondo}; border:1px solid {color_borde}33;
+                        border-left:6px solid {color_borde};
+                        padding:15px 20px; border-radius:12px; margin-bottom:18px;
+                        box-shadow:0 3px 10px rgba(0,0,0,0.03);">
+                <div style="color:{color_borde}; font-weight:800; font-size:1rem; margin-bottom:4px;">
+                    {titulo_sem}
+                </div>
+                <div style="color:#1E293B; font-size:0.92rem; line-height:1.45;">
+                    {texto_sem}
+                </div>
+                <div style="color:#64748B; font-size:0.78rem; margin-top:8px;">
+                    <i>Nota metodológica: Herramienta de apoyo a la extensión rural; validar ajustes agronómicos con el facilitador UDVTA o asistencia técnica UMATA.</i>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-            if temp_actual <= 4.0:
-                st.warning(
-                    f"❄️ **ALERTA TEMPRANA DE HELADA ({temp_actual:.1f} °C):** Riesgo térmico en {municipio_sel} "
-                    f"para {fila_udvta.get('cultivo_piloto')}. Se recomienda activar microaspersión antihelada."
-                )
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("🌡️ Temp. Suelo / Ambiente", temp_val)
+        c2.metric("💧 Humedad Edáfica / Rel.", hum_val)
+        c3.metric("🧪 pH de Solución / Suelo", ph_val)
+        c4.metric("⚡ Conductividad (TDS)", tds_val)
 
-            if humedad_actual < 35.0:
-                st.error(
-                    f"⚠️ **CÁPSULA IA — DÉFICIT HÍDRICO DETECTADO:** Humedad edáfica en {humedad_actual:.1f}% "
-                    f"en {codigo_estacion}. Recomendación: pulso de riego de 30 minutos."
-                )
-                if st.button("🤖 EJECUTAR RECOMENDACIÓN IA (30 MIN)", use_container_width=True):
-                    try:
-                        comando_autonomo = {
-                            "dispositivo": codigo_estacion,
-                            "accion": "ABRIR_RIEGO",
-                            "duracion_min": 30,
-                            "estado": "PENDIENTE",
-                            "usuario_solicitante": "IA_AGROPULSO_AUTONOMA",
-                        }
-                        supabase.table("comandos_riego").insert(comando_autonomo).execute()
-                        st.success("🤖 Orden autónoma de Agro Pulso enviada a la estación.")
-                        st.rerun()
-                    except Exception as e:
-                        st.error(f"Error al enviar orden autónoma: {e}")
-
-            c1, c2, c3, c4 = st.columns(4)
-            c1.metric("Temp. Suelo / Ambiente", temp_val)
-            c2.metric("Humedad Edáfica / Rel.", hum_val)
-            c3.metric("pH de Solución", ph_val)
-            c4.metric("Conductividad (TDS)", tds_val)
-
-            st.write("<br>", unsafe_allow_html=True)
-            col_s, col_m = st.columns([1, 2.5])
-            with col_s:
-                st.markdown(f"**Diagnóstico IA — {codigo_estacion}**")
-                estado_vpd = "Óptimo (0.4–1.2)" if 0.4 <= vpd_num <= 1.2 else ("Riesgo Fúngico (<0.4)" if vpd_num < 0.4 else "Estrés Hídrico (>1.2)")
-                st.metric("Déficit Presión Vapor (VPD)", vpd_val, delta=estado_vpd)
-                st.metric("Conductividad (CE)", "1.2 dS/m", delta="Nodo Solar IP65")
-            with col_m:
-                st.markdown(f"**Georreferenciación UDVTA ({municipio_sel}, {provincia_sel})**")
-                df_mapa = pd.DataFrame({"lat": [float(fila_udvta["lat"])], "lon": [float(fila_udvta["lon"])]})
-                st.map(df_mapa, zoom=14, use_container_width=True)
+        st.write("<br>", unsafe_allow_html=True)
+        col_s, col_m = st.columns([1.05, 2.45])
+        with col_s:
+            st.markdown("#### 🧠 Diagnóstico IA")
+            estado_vpd = (
+                "Óptimo (0.4–1.2)"
+                if 0.4 <= vpd_num <= 1.2
+                else ("Riesgo Fúngico (<0.4)" if vpd_num < 0.4 else "Alta Demanda (>1.2)")
+            )
+            st.metric("Déficit Presión Vapor (VPD)", vpd_val, delta=estado_vpd)
+            st.metric(
+                "Estado Enlace Telemetría",
+                "En línea" if tiene_datos_reales else "En espera",
+                delta="Nodo Solar IP65",
+            )
+        with col_m:
+            st.markdown(f"#### 📍 Georreferenciación UDVTA — {municipio_sel}")
+            df_mapa = pd.DataFrame({"lat": [float(fila_udvta["lat"])], "lon": [float(fila_udvta["lon"])]})
+            st.map(df_mapa, zoom=14, use_container_width=True)
 
     # ==============================================================================
     # VISTA 2: LABORATORIOS PRÁCTICOS Y HOJAS DE DECISIÓN
     # ==============================================================================
     elif st.session_state.menu_activo == "Laboratorios y Decisiones":
-        st.markdown("### 🧪 Seguimiento de Laboratorios Prácticos y Hojas de Decisión")
-
         df_labs_all = get_db_supabase("laboratorios_practicos", 200)
         df_hojas_all = get_db_supabase("hojas_decision_productores", 500)
 
@@ -681,7 +649,7 @@ try:
                     dato_clima = st.text_input("Dato Climático / Sensor Analizado", placeholder="Ej: Humedad suelo 32% y pronóstico seco 10 días")
                 with c_h2:
                     reto_prod = st.text_input("1. Reto Productivo Identificado", placeholder="Ej: Estrés hídrico en floración")
-                    alt_elegida = st.text_input("2. Alternativa Tecnológica Elegida", placeholder="Ej: Riego por pulsos + cobertura vegetal (mulch)")
+                    alt_elegida = st.text_input("2. Alternativa Tecnológica Elegida", placeholder="Ej: Cobertura vegetal (mulch) y ajuste de siembra")
                     comp_15 = st.text_input("3. Compromiso Verificable a 15 Días", placeholder="Ej: Instalar cobertura en 2 surcos y medir humedad")
                     pareja_comp = st.text_input("4. Pareja de Seguimiento (Productor Vecino)", placeholder="Ej: José Antonio Ruiz")
 
@@ -716,7 +684,6 @@ try:
     # VISTA 3: FICHA MUNICIPAL OFFLINE
     # ==============================================================================
     elif st.session_state.menu_activo == "Ficha Municipal Offline":
-        st.markdown(f"### 📥 Ficha Técnica Territorial Offline — {municipio_sel} ({codigo_estacion})")
         st.info(
             "💡 **Modo Respaldo Rural:** Descarga esta ficha y la plantilla CSV antes de desplazarte a veredas sin cobertura "
             "celular para guiar el laboratorio práctico y registrar compromisos localmente."
@@ -727,31 +694,34 @@ try:
             st.markdown("#### Parámetros Agronómicos y de Referencia UDVTA")
             tabla_ficha = pd.DataFrame([
                 {"Parámetro": "Código Estación UDVTA", "Valor": codigo_estacion},
+                {"Parámetro": "Configuración Hardware", "Valor": "Kit Básico Solar (Solo Monitoreo)"},
                 {"Parámetro": "Provincia / Municipio", "Valor": f"{provincia_sel} — {municipio_sel} (DANE {fila_udvta.get('codigo_dane')})"},
                 {"Parámetro": "Altitud de Referencia", "Valor": f"{fila_udvta.get('altitud_msnm')} m.s.n.m."},
                 {"Parámetro": "Sistema Productivo Piloto", "Valor": str(fila_udvta.get("cultivo_piloto"))},
                 {"Parámetro": "Paquete Tecnológico Priorizado", "Valor": str(fila_udvta.get("paquete_tecnologico"))},
-                {"Parámetro": "Umbral Crítico Humedad Suelo", "Valor": "< 35.0 % (Activar pulso de riego)"},
-                {"Parámetro": "Umbral Alerta Temprana Helada", "Valor": "<= 4.0 °C en madrugada"},
-                {"Parámetro": "Rango Óptimo VPD / pH Suelo", "Valor": "VPD: 0.4 – 1.2 kPa | pH: 5.8 – 6.8"},
+                {"Parámetro": "Semáforo Rojo — Humedad Suelo", "Valor": "< 35.0 % (Recomendar aporte hídrico y cobertura)"},
+                {"Parámetro": "Semáforo Rojo — Alerta Helada", "Valor": "<= 4.0 °C en madrugada"},
+                {"Parámetro": "Semáforo Verde — Rango Óptimo", "Valor": "VPD: 0.4 – 1.2 kPa | pH: 5.8 – 6.8"},
             ])
             st.dataframe(tabla_ficha, use_container_width=True, hide_index=True)
 
         with col_off2:
             st.markdown("#### Descargas para Trabajo en Campo")
             contenido_ficha_txt = (
-                f"ESTRATEGIA AGRO PULSO - FICHA TECNICA TERRITORIAL (MODO OFFLINE)\n"
+                f"ESTRATEGIA AGRO PULSO - GOBERNACION DE CUNDINAMARCA & OEI\n"
+                f"FICHA TECNICA TERRITORIAL (MODO OFFLINE)\n"
                 f"=================================================================\n"
-                f"Estacion: {codigo_estacion}\n"
+                f"Estacion: {codigo_estacion} (Kit Basico de Monitoreo Solar)\n"
                 f"Municipio: {municipio_sel} ({provincia_sel}) | Codigo DANE: {fila_udvta.get('codigo_dane')}\n"
                 f"Altitud: {fila_udvta.get('altitud_msnm')} msnm | Coordenadas: {fila_udvta.get('lat')}, {fila_udvta.get('lon')}\n"
                 f"Cultivo Piloto: {fila_udvta.get('cultivo_piloto')}\n"
                 f"Paquete Tecnologico: {fila_udvta.get('paquete_tecnologico')}\n\n"
-                f"UMBRALES DE DECISION EN CAMPO:\n"
-                f"- Humedad Edafica < 35%: Deficit hidrico -> Aplicar pulso de riego de 30 min y revisar cobertura.\n"
-                f"- Temperatura <= 4.0 C: Riesgo de helada -> Activar microaspersion preventiva en madrugada.\n"
-                f"- VPD > 1.2 kPa: Alta demanda atmosferica -> Evitar aplicaciones foliares en horas pico.\n"
-                f"- pH fuera de 5.8 - 6.8: Ajustar enmienda o fertilizacion segun analisis.\n"
+                f"SEMAFORO AGROCLIMATICO EN CAMPO:\n"
+                f"- ROJO (Humedad < 35%): Deficit hidrico -> Revisar cobertura vegetal y programar aporte de agua.\n"
+                f"- ROJO (Temp <= 4.0 C): Riesgo de helada -> Implementar proteccion termica preventiva.\n"
+                f"- AMARILLO (VPD > 1.2 kPa o < 0.4 kPa): Precaucion -> Ajustar horario de aplicacion o ventilacion.\n"
+                f"- VERDE: Condiciones estables para el cultivo.\n\n"
+                f"Nota: Validar cualquier ajuste agronomico con el facilitador UDVTA o asistencia tecnica UMATA.\n"
             )
             st.download_button(
                 label="📄 Descargar Ficha Técnica Municipal (.txt)",
@@ -778,33 +748,14 @@ try:
     # VISTA 4: MAPA RED 15 UDVTA CUNDINAMARCA
     # ==============================================================================
     elif st.session_state.menu_activo == "Mapa Red 15 UDVTA":
-        st.markdown("### 🗺️ Red Departamental de 15 Unidades Demostrativas (UDVTA) — Cundinamarca")
         st.map(df_udvtas[["lat", "lon"]], zoom=8, use_container_width=True)
         cols_red = [c for c in ["codigo", "provincia", "municipio", "codigo_dane", "altitud_msnm", "cultivo_piloto", "paquete_tecnologico"] if c in df_udvtas.columns]
         st.dataframe(df_udvtas[cols_red], use_container_width=True, hide_index=True)
 
     # ==============================================================================
-    # VISTA 5: BALANCE HÍDRICO E IMPACTO
+    # VISTA 5: HISTÓRICO AGROCLIMÁTICO Y VPD
     # ==============================================================================
-    elif st.session_state.menu_activo == "Balance Hídrico e Impacto":
-        st.markdown(f"### 📊 Indicadores de Eficiencia Hídrica y Energética — {municipio_sel} ({codigo_estacion})")
-
-        df_cmds = get_db_supabase("comandos_riego", 100)
-        riegos_ejecutados = 0
-        if not df_cmds.empty and "estado" in df_cmds.columns:
-            riegos_ejecutados = len(df_cmds[df_cmds["estado"] == "EJECUTADO"])
-
-        litros_ahorrados = riegos_ejecutados * 450
-        gasolina_ahorrada_gal = riegos_ejecutados * 0.4
-        pesos_ahorrados = gasolina_ahorrada_gal * 15500
-
-        kpi1, kpi2, kpi3 = st.columns(3)
-        kpi1.metric("Agua Optimizada", f"{litros_ahorrados:,} L", delta="Riego de Precisión")
-        kpi2.metric("Combustible Evitado", f"{gasolina_ahorrada_gal:.1f} Gal", delta="100% Solar")
-        kpi3.metric("Ahorro Estimado ($)", f"${pesos_ahorrados:,.0f} COP", delta="Sostenibilidad Rural")
-
-        st.write("<br>", unsafe_allow_html=True)
-        st.markdown(f"### Serie Temporal de Telemetría — {codigo_estacion}")
+    elif st.session_state.menu_activo == "Histórico Agroclimático":
         df_hist = get_db_supabase("lecturas_sensores", 100, estacion_codigo=codigo_estacion)
 
         if not df_hist.empty:
@@ -833,34 +784,6 @@ try:
                 st.warning("Estructura de columnas no reconocida para generar la gráfica.")
         else:
             st.info(f"Aún no hay serie histórica registrada para {codigo_estacion}.")
-
-    # ==============================================================================
-    # VISTA 6: BITÁCORA DE ACTUACIONES
-    # ==============================================================================
-    elif st.session_state.menu_activo == "Bitácora de Actuaciones":
-        st.markdown("### 📋 Auditoría de Órdenes Remotas y Decisiones Autónomas IA")
-        df_ev = get_db_supabase("comandos_riego", 30)
-
-        if not df_ev.empty:
-            cols_mostrar = [
-                c for c in [
-                    "created_at",
-                    "dispositivo",
-                    "accion",
-                    "duracion_min",
-                    "estado",
-                    "usuario_solicitante",
-                ] if c in df_ev.columns
-            ]
-            df_vista = df_ev[cols_mostrar].copy()
-
-            if "created_at" in df_vista.columns:
-                df_vista["created_at"] = pd.to_datetime(df_vista["created_at"]).dt.strftime("%Y-%m-%d %H:%M:%S")
-                df_vista.rename(columns={"created_at": "Fecha / Hora"}, inplace=True)
-
-            st.dataframe(df_vista, use_container_width=True, hide_index=True)
-        else:
-            st.info("No hay eventos ni órdenes registradas en la nube todavía.")
 
     if auto_refresh and st.session_state.menu_activo == "Monitor UDVTA":
         time.sleep(8)
