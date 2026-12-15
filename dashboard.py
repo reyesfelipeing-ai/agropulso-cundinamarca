@@ -134,9 +134,9 @@ if not st.session_state.perfil:
             </div>""",
             unsafe_allow_html=True,
         )
-        with st.form("login_form"):
-            usr = st.text_input("Correo institucional o usuario", value="coordinacion@agropulso.org")
-            pwd = st.text_input("Código de Acceso", type="password", value="agropulso2026")
+            with st.form("login_form"):
+            usr = st.text_input("Correo institucional o usuario", value="", placeholder="Ej. sopo, ubate o correo institucional")
+            pwd = st.text_input("Código de Acceso", type="password", value="", placeholder="Ingresa tu contraseña")
             if st.form_submit_button("Ingresar a la Plataforma Agro Pulso", use_container_width=True):
                 k = usr.strip().lower()
                 if k in USUARIOS and USUARIOS[k][0] == pwd.strip():
