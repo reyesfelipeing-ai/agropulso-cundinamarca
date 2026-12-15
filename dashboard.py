@@ -16,61 +16,12 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.markdown(
-    """<style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    html, body, [class*="css"] { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .stApp { background-color: #F2F6F4 !important; }
-    .block-container { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; max-width: 1380px; }
-
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0F291E 0%, #163829 100%) !important;
-        border-right: 1px solid #234E3B;
-    }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
-    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] { color: #ECFDF5 !important; }
-
-    [data-testid="stSidebar"] div[data-baseweb="select"] > div {
-        background-color: #1D4634 !important; border-color: #2E6B50 !important;
-        color: #FFFFFF !important; border-radius: 8px !important;
-    }
-    [data-testid="stSidebar"] div.stButton > button {
-        background-color: rgba(255,255,255,0.04) !important; color: #D1FAE5 !important;
-        width: 100% !important; text-align: left !important; border: 1px solid rgba(255,255,255,0.06) !important;
-        box-shadow: none !important; border-radius: 8px !important; padding: 9px 12px !important; font-weight: 500 !important;
-    }
-    [data-testid="stSidebar"] div.stButton > button:hover {
-        background-color: #1E7E48 !important; border-color: #34D399 !important; color: #FFFFFF !important;
-    }
-
-    div[data-testid="stMetric"] {
-        background: #FFFFFF; border: 1px solid #E2E8F0; border-top: 4px solid #1E7E48;
-        padding: 16px 18px; border-radius: 12px; box-shadow: 0 4px 12px rgba(15,41,30,0.05);
-    }
-    div[data-testid="stMetric"] label { color: #475569 !important; font-weight: 600 !important; font-size: 0.85rem !important; }
-    div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #0F291E !important; font-weight: 800 !important; }
-
-    .main div.stButton > button, div.stFormSubmitButton > button, div.stDownloadButton > button {
-        background: linear-gradient(135deg, #1E7E48 0%, #155E35 100%) !important; color: #FFFFFF !important;
-        border-radius: 8px !important; border: none !important; font-weight: 600 !important;
-        padding: 0.55rem 1.1rem !important; box-shadow: 0 3px 8px rgba(30,126,72,0.25) !important;
-    }
-    div[data-testid="stForm"] {
-        background-color: #FFFFFF !important; border-radius: 14px; padding: 26px;
-        border: 1px solid #E2E8F0 !important; border-top: 5px solid #1E7E48 !important;
-        box-shadow: 0 10px 25px rgba(15,41,30,0.07);
-    }
-</style>""",
-    unsafe_allow_html=True,
-)
-
 
 @st.cache_data(ttl=300)
 def obtener_imagen_base64(nombres_base):
     for nombre in nombres_base:
         for carpeta in ["", "assets/", "img/"]:
-            for ext in ["", ".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG"]:
+            for ext in ["", ".jpeg", ".jpg", ".png", ".webp", ".JPEG", ".JPG", ".PNG"]:
                 ruta = f"{carpeta}{nombre}{ext}"
                 if os.path.isfile(ruta):
                     with open(ruta, "rb") as f:
@@ -81,29 +32,78 @@ def obtener_imagen_base64(nombres_base):
     return None, None
 
 
-LOGO_AGRO_B64, LOGO_AGRO_MIME = obtener_imagen_base64(["logo_agropulso", "agropulso", "Captura de pantalla 2026-12-15 094518"])
-LOGO_GOB_B64, LOGO_GOB_MIME = obtener_imagen_base64(["logo_gobernacion", "logo-gobernacion", "logo_cundinamarca"])
-LOGO_OEI_B64, LOGO_OEI_MIME = obtener_imagen_base64(["logo_oei", "nueva-imagen-oei", "images", "oei"])
-BANNER_B64, BANNER_MIME = obtener_imagen_base64(["banner_agropulso", "Inscripciones+abiertas+para+el+campo+del+futuro+ (1)"])
+FONDO_B64, FONDO_MIME = obtener_imagen_base64([
+    "fondo_agropulso",
+    "Gemini_Generated_Image_wt3mplwt3mplwt3m",
+])
 
+CSS_FONDO = (
+    f"""
+    .stApp {{
+        background-image: url("data:{FONDO_MIME};base64,{FONDO_B64}") !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        background-attachment: fixed !important;
+    }}
+    """
+    if FONDO_B64
+    else ".stApp { background-color: #F2F6F4 !important; }"
+)
 
-def render_html_logos(altura_px=48, compacto=False):
-    img_agro = (
-        f'<img src="data:{LOGO_AGRO_MIME};base64,{LOGO_AGRO_B64}" style="height:{altura_px}px; width:auto; object-fit:contain; border-radius:4px;">'
-        if LOGO_AGRO_B64 else '<span style="background:#1E7E48; color:#FFF; padding:5px 10px; border-radius:6px; font-weight:800; font-size:0.8rem;">🌱 AGRO PULSO</span>'
-    )
-    img_gob = (
-        f'<img src="data:{LOGO_GOB_MIME};base64,{LOGO_GOB_B64}" style="height:{int(altura_px*0.88)}px; width:auto; object-fit:contain;">'
-        if LOGO_GOB_B64 else '<span style="background:#0F291E; color:#FACC15; padding:5px 10px; border-radius:6px; font-weight:700; font-size:0.75rem;">🏛️ GOBERNACIÓN</span>'
-    )
-    img_oei = (
-        f'<img src="data:{LOGO_OEI_MIME};base64,{LOGO_OEI_B64}" style="height:{int(altura_px*0.88)}px; width:auto; object-fit:contain;">'
-        if LOGO_OEI_B64 else '<span style="background:#0284C7; color:#FFF; padding:5px 10px; border-radius:6px; font-weight:800; font-size:0.78rem;">OEI</span>'
-    )
-    gap = "8px" if compacto else "16px"
-    sep = f'<div style="width:1.5px; height:{int(altura_px*0.68)}px; background-color:#CBD5E1;"></div>'
-    return f'<div style="display:flex; align-items:center; justify-content:center; gap:{gap}; flex-wrap:wrap;">{img_agro}{sep}{img_gob}{sep}{img_oei}</div>'
+st.markdown(
+    f"""<style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    html, body, [class*="css"] {{ font-family: 'Plus Jakarta Sans', sans-serif; }}
+    {CSS_FONDO}
+    [data-testid="stHeader"] {{ background: transparent !important; }}
+    .block-container {{ padding-top: 3.2rem !important; padding-bottom: 3.2rem !important; max-width: 1360px; }}
 
+    [data-testid="stSidebar"] {{
+        background: rgba(15, 41, 30, 0.95) !important;
+        border-right: 1px solid #234E3B;
+    }}
+    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p, [data-testid="stSidebar"] span, [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] {{ color: #ECFDF5 !important; }}
+
+    [data-testid="stSidebar"] div[data-baseweb="select"] > div {{
+        background-color: #1D4634 !important; border-color: #2E6B50 !important;
+        color: #FFFFFF !important; border-radius: 8px !important;
+    }}
+    [data-testid="stSidebar"] div.stButton > button {{
+        background-color: rgba(255,255,255,0.05) !important; color: #D1FAE5 !important;
+        width: 100% !important; text-align: left !important; border: 1px solid rgba(255,255,255,0.08) !important;
+        box-shadow: none !important; border-radius: 8px !important; padding: 9px 12px !important; font-weight: 500 !important;
+    }}
+    [data-testid="stSidebar"] div.stButton > button:hover {{
+        background-color: #1E7E48 !important; border-color: #34D399 !important; color: #FFFFFF !important;
+    }}
+
+    div[data-testid="stMetric"] {{
+        background: rgba(255, 255, 255, 0.94) !important;
+        backdrop-filter: blur(6px);
+        border: 1px solid #E2E8F0; border-top: 4px solid #1E7E48;
+        padding: 16px 18px; border-radius: 12px; box-shadow: 0 4px 14px rgba(15,41,30,0.07);
+    }}
+    div[data-testid="stMetric"] label {{ color: #475569 !important; font-weight: 600 !important; font-size: 0.85rem !important; }}
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] {{ color: #0F291E !important; font-weight: 800 !important; }}
+
+    .main div.stButton > button, div.stFormSubmitButton > button, div.stDownloadButton > button {{
+        background: linear-gradient(135deg, #1E7E48 0%, #155E35 100%) !important; color: #FFFFFF !important;
+        border-radius: 8px !important; border: none !important; font-weight: 600 !important;
+        padding: 0.55rem 1.1rem !important; box-shadow: 0 3px 8px rgba(30,126,72,0.25) !important;
+    }}
+    div[data-testid="stForm"] {{
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(8px);
+        border-radius: 14px; padding: 26px;
+        border: 1px solid #CBD5E1 !important; border-top: 5px solid #1E7E48 !important;
+        box-shadow: 0 12px 28px rgba(15,41,30,0.10);
+    }}
+</style>""",
+    unsafe_allow_html=True,
+)
 
 _UDVTA_RAW = [
     ("UDVTA-FAC-01", "Sabana Occidente", "Facatativá", "25269", 2586, "Fresa / Hortalizas", "Gestión climática y adaptación productiva", 4.8143, -74.3547),
@@ -157,15 +157,15 @@ def calcular_vpd(temp_c, hum_rel):
 
 def evaluar_semaforo(temp_c, hum_rel, ph_val, vpd_val, cultivo):
     if temp_c <= 4.0:
-        return ("#B91C1C", "#FEF2F2", "🔴 SEMÁFORO ROJO — ALERTA TEMPRANA DE HELADA",
+        return ("#B91C1C", "rgba(254,242,242,0.95)", "🔴 SEMÁFORO ROJO — ALERTA TEMPRANA DE HELADA",
                 f"Temperatura en {temp_c:.1f} °C con riesgo térmico para {cultivo}. Acción sugerida: instalar cobertura térmica preventiva antes de la madrugada.")
     if hum_rel < 35.0:
-        return ("#B91C1C", "#FEF2F2", "🔴 SEMÁFORO ROJO — DÉFICIT HÍDRICO EN SUELO",
+        return ("#B91C1C", "rgba(254,242,242,0.95)", "🔴 SEMÁFORO ROJO — DÉFICIT HÍDRICO EN SUELO",
                 f"Humedad edáfica en {hum_rel:.1f}% (< 35%). Acción sugerida: programar aporte de agua y aplicar cobertura vegetal (mulch).")
     if hum_rel > 85.0 or vpd_val < 0.35 or vpd_val > 1.45 or not (5.5 <= ph_val <= 7.2):
-        return ("#B45309", "#FFFBEB", "🟡 SEMÁFORO AMARILLO — VIGILANCIA PREVENTIVA",
+        return ("#B45309", "rgba(255,251,235,0.95)", "🟡 SEMÁFORO AMARILLO — VIGILANCIA PREVENTIVA",
                 f"Parámetros en precaución (Hum: {hum_rel:.1f}%, VPD: {vpd_val} kPa, pH: {ph_val}). Acción sugerida: revisar drenaje/ventilación foliar o fertilización.")
-    return ("#15803D", "#F0FDF4", "🟢 SEMÁFORO VERDE — CONDICIONES EDAFOCLIMÁTICAS ÓPTIMAS",
+    return ("#15803D", "rgba(240,253,244,0.95)", "🟢 SEMÁFORO VERDE — CONDICIONES EDAFOCLIMÁTICAS ÓPTIMAS",
             f"Humedad ({hum_rel:.1f}%), temperatura ({temp_c:.1f} °C) y VPD ({vpd_val} kPa) en rango estable para {cultivo}.")
 
 
@@ -174,19 +174,16 @@ if "auth" not in st.session_state:
     st.session_state.usuario_actual = None
 
 if not st.session_state.auth:
-    _, col2, _ = st.columns([0.9, 1.5, 0.9])
+    _, col2, _ = st.columns([1, 1.35, 1])
     with col2:
-        st.write("<br>", unsafe_allow_html=True)
-        banner_html = (
-            f'<img src="data:{BANNER_MIME};base64,{BANNER_B64}" style="width:100%; max-height:135px; object-fit:cover; border-radius:10px; margin-bottom:16px;">'
-            if BANNER_B64 else '<div style="height:4px; width:90px; background:linear-gradient(90deg,#1E7E48,#EAB308); margin:0 auto 14px auto; border-radius:4px;"></div>'
-        )
+        st.write("<br><br>", unsafe_allow_html=True)
         st.markdown(
-            f"""<div style="background:#FFFFFF; border-radius:16px 16px 0 0; padding:20px 24px 16px 24px;
-                border:1px solid #E2E8F0; border-bottom:none; border-top:6px solid #1E7E48; text-align:center;">
-                {banner_html}{render_html_logos(altura_px=52, compacto=False)}
-                <h2 style="color:#0F291E; font-weight:800; font-size:1.5rem; margin:14px 0 4px 0;">Red UDVTA Cundinamarca</h2>
-                <p style="color:#475569; font-size:0.88rem; margin:0;">Unidades Demostrativas y de Validación Tecnológica Agropecuaria • <b>Kit Básico Solar</b></p>
+            """<div style="background:rgba(255,255,255,0.94); backdrop-filter:blur(8px); border-radius:16px 16px 0 0;
+                padding:22px 24px 14px 24px; border:1px solid #CBD5E1; border-bottom:none; border-top:6px solid #1E7E48; text-align:center;">
+                <span style="background:#DCFCE7; color:#166534; padding:4px 12px; border-radius:20px; font-weight:700; font-size:0.75rem;">
+                🌱 ESTRATEGIA AGRO PULSO • KIT BÁSICO SOLAR</span>
+                <h2 style="color:#0F291E; font-weight:800; font-size:1.55rem; margin:10px 0 4px 0;">Red UDVTA Cundinamarca</h2>
+                <p style="color:#475569; font-size:0.88rem; margin:0;">Unidades Demostrativas y de Validación Tecnológica Agropecuaria</p>
             </div>""",
             unsafe_allow_html=True,
         )
@@ -201,7 +198,6 @@ if not st.session_state.auth:
                     st.rerun()
                 else:
                     st.error("Credenciales incorrectas. Verifique con la coordinación técnica.")
-        st.markdown("<div style='text-align:center; margin-top:14px; color:#64748B; font-size:0.78rem;'>Estrategia de Extensión Digital Agropecuaria • <b>Gobernación de Cundinamarca & OEI</b></div>", unsafe_allow_html=True)
     st.stop()
 
 try:
@@ -215,12 +211,10 @@ try:
 
     with st.sidebar:
         st.markdown(
-            f'<div style="background:#FFFFFF; border-radius:12px; padding:10px 8px; margin-bottom:10px; border-bottom:4px solid #EAB308;">{render_html_logos(altura_px=34, compacto=True)}</div>',
-            unsafe_allow_html=True,
-        )
-        st.markdown(
-            f"<div style='text-align:center; padding:4px 0 8px 0;'><span style='color:#FFFFFF; font-weight:700; font-size:0.9rem;'>{nombre_mostrar}</span><br>"
-            f"<span style='background:rgba(234,179,8,0.18); color:#FDE047; padding:2px 10px; border-radius:12px; font-size:0.7rem; font-weight:600;'>{rol_mostrar}</span></div>",
+            f"<div style='text-align:center; padding:8px 0;'><h3 style='margin:0; color:#FFFFFF;'>🌱 AGRO PULSO</h3>"
+            f"<p style='margin:2px 0 8px 0; color:#86EFAC; font-size:0.75rem;'>Gobernación de Cundinamarca • OEI</p>"
+            f"<span style='color:#FFFFFF; font-weight:700; font-size:0.9rem;'>{nombre_mostrar}</span><br>"
+            f"<span style='background:rgba(234,179,8,0.2); color:#FDE047; padding:2px 10px; border-radius:12px; font-size:0.7rem;'>{rol_mostrar}</span></div>",
             unsafe_allow_html=True,
         )
         st.markdown("<hr style='margin:8px 0; border-color:#234E3B;'>", unsafe_allow_html=True)
@@ -233,7 +227,7 @@ try:
         codigo_estacion = fila_udvta["codigo"]
 
         st.markdown(
-            f"<div style='background:rgba(255,255,255,0.07); border-left:3px solid #EAB308; padding:10px 12px; border-radius:8px; font-size:0.79rem; margin-top:6px;'>"
+            f"<div style='background:rgba(255,255,255,0.08); border-left:3px solid #EAB308; padding:10px 12px; border-radius:8px; font-size:0.79rem; margin-top:6px;'>"
             f"<b>Nodo:</b> {codigo_estacion}<br><b>DANE / Altitud:</b> {fila_udvta.get('codigo_dane','N/A')} • {fila_udvta.get('altitud_msnm','N/A')} msnm<br>"
             f"<b>Cultivo:</b> {fila_udvta.get('cultivo_piloto','General')}</div>",
             unsafe_allow_html=True,
@@ -261,17 +255,14 @@ try:
             st.rerun()
 
     st.markdown(
-        f"""<div style="background:#FFFFFF; border:1px solid #E2E8F0; border-left:6px solid #1E7E48; border-radius:14px;
-            padding:16px 22px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-            <div>
-                <div style="display:flex; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                    <span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">🟢 KIT BÁSICO SOLAR • MONITOREO EDAFOCLIMÁTICO</span>
-                    <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">PROVINCIA {provincia_sel.upper()} • {fila_udvta.get('altitud_msnm','N/A')} MSNM</span>
-                </div>
-                <h2 style="color:#0F291E; font-weight:800; font-size:1.45rem; margin:0 0 4px 0;">{st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})</h2>
-                <p style="color:#475569; font-size:0.84rem; margin:0;"><b>Cultivo Piloto:</b> {fila_udvta.get('cultivo_piloto')} &nbsp;|&nbsp; <b>Paquete:</b> {fila_udvta.get('paquete_tecnologico')}</p>
+        f"""<div style="background:rgba(255,255,255,0.93); backdrop-filter:blur(6px); border:1px solid #CBD5E1;
+            border-left:6px solid #1E7E48; border-radius:14px; padding:16px 22px; margin-bottom:18px;">
+            <div style="display:flex; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+                <span style="background:#DCFCE7; color:#166534; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">🟢 KIT BÁSICO SOLAR • MONITOREO EDAFOCLIMÁTICO</span>
+                <span style="background:#FEF9C3; color:#854D0E; font-weight:700; font-size:0.72rem; padding:3px 10px; border-radius:20px;">PROVINCIA {provincia_sel.upper()} • {fila_udvta.get('altitud_msnm','N/A')} MSNM</span>
             </div>
-            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:8px 14px;">{render_html_logos(altura_px=40, compacto=True)}</div>
+            <h2 style="color:#0F291E; font-weight:800; font-size:1.45rem; margin:0 0 4px 0;">{st.session_state.menu_activo} — {municipio_sel} ({codigo_estacion})</h2>
+            <p style="color:#475569; font-size:0.84rem; margin:0;"><b>Cultivo Piloto:</b> {fila_udvta.get('cultivo_piloto')} &nbsp;|&nbsp; <b>Paquete:</b> {fila_udvta.get('paquete_tecnologico')}</p>
         </div>""",
         unsafe_allow_html=True,
     )
@@ -299,7 +290,7 @@ try:
         vpd_num = calcular_vpd(temp_actual, humedad_actual)
         c_borde, c_fondo, tit_sem, txt_sem = evaluar_semaforo(temp_actual, humedad_actual, ph_actual, vpd_num, fila_udvta.get("cultivo_piloto", "el cultivo"))
         st.markdown(
-            f"""<div style="background:{c_fondo}; border:1px solid {c_borde}33; border-left:6px solid {c_borde}; padding:15px 20px; border-radius:12px; margin-bottom:18px;">
+            f"""<div style="background:{c_fondo}; backdrop-filter:blur(6px); border:1px solid {c_borde}44; border-left:6px solid {c_borde}; padding:15px 20px; border-radius:12px; margin-bottom:18px;">
                 <div style="color:{c_borde}; font-weight:800; font-size:1rem; margin-bottom:4px;">{tit_sem}</div>
                 <div style="color:#1E293B; font-size:0.92rem;">{txt_sem}</div>
                 <div style="color:#64748B; font-size:0.78rem; margin-top:8px;"><i>Nota metodológica: Herramienta de apoyo a la extensión rural; validar ajustes agronómicos con el facilitador UDVTA o asistencia técnica UMATA.</i></div>
