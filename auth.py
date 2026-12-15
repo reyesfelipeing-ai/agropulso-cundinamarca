@@ -1,21 +1,21 @@
 from config_nube import supabase
 
 USUARIOS_SISTEMA = {
-    "admin@reyxa.co": {
-        "password": "agropulso2026",
-        "nombre_completo": "Ing. Felipe Reyes (Admin)",
-        "email": "admin@reyxa.co",
-        "rol": "ADMIN",
-        "estacion_asignada": None,
-        "finca_nombre": "Red Departamental Cundinamarca",
-    },
     "coordinacion@agropulso.org": {
         "password": "agropulso2026",
-        "nombre_completo": "Coordinación Agro Pulso",
+        "nombre_completo": "Ing. Felipe Reyes",
         "email": "coordinacion@agropulso.org",
         "rol": "ADMIN",
         "estacion_asignada": None,
-        "finca_nombre": "Red Departamental Cundinamarca",
+        "finca_nombre": "Red UDVTA Cundinamarca",
+    },
+    "admin@reyxa.co": {
+        "password": "agropulso2026",
+        "nombre_completo": "Ing. Felipe Reyes",
+        "email": "admin@reyxa.co",
+        "rol": "ADMIN",
+        "estacion_asignada": None,
+        "finca_nombre": "Red UDVTA Cundinamarca",
     },
     "sopo": {
         "password": "sopo2026",
@@ -25,23 +25,7 @@ USUARIOS_SISTEMA = {
         "estacion_asignada": "UDVTA-SOP-16",
         "finca_nombre": "Finca Piloto Sopó",
     },
-    "finca.sopo@agropulso.org": {
-        "password": "sopo2026",
-        "nombre_completo": "Encargado Finca Sopó",
-        "email": "finca.sopo@agropulso.org",
-        "rol": "FINCA",
-        "estacion_asignada": "UDVTA-SOP-16",
-        "finca_nombre": "Finca Piloto Sopó",
-    },
     "ubate": {
-        "password": "ubate2026",
-        "nombre_completo": "Encargado Finca Ubaté",
-        "email": "finca.ubate@agropulso.org",
-        "rol": "FINCA",
-        "estacion_asignada": "UDVTA-UBA-12",
-        "finca_nombre": "Finca Piloto Ubaté",
-    },
-    "finca.ubate@agropulso.org": {
         "password": "ubate2026",
         "nombre_completo": "Encargado Finca Ubaté",
         "email": "finca.ubate@agropulso.org",
