@@ -322,12 +322,25 @@ if st.session_state.modo_taller:
         if b6.button("❄️ Helada", use_container_width=True):
             st.session_state.sim_vals = (6.4, 490, 65.0, 2.5)
 
-        def_ph, def_tds, def_hs, def_ta = st.session_state.get("sim_vals", (ph_act, int(tds_act), hs_act, ta_act))
+        def _val_seguro(v, defecto, vmin, vmax):
+            try:
+                x = float(v)
+                if not math.isfinite(x):
+                    x = float(defecto)
+            except (TypeError, ValueError):
+                x = float(defecto)
+            return min(float(vmax), max(float(vmin), x))
+
+        if "sim_vals" in st.session_state:
+            def_ph, def_tds, def_hs, def_ta = st.session_state["sim_vals"]
+        else:
+            def_ph, def_tds, def_hs, def_ta = ph_act, tds_act, hs_act, ta_act
+
         sc1, sc2, sc3, sc4 = st.columns(4)
-        ph_act = sc1.slider("🧪 Peachímetro (pH)", 3.5, 9.0, float(def_ph), 0.1)
-        tds_act = float(sc2.slider("⚡ Sales / Abono (TDS ppm)", 50, 2000, int(def_tds), 25))
-        hs_act = sc3.slider("💧 Humedad Suelo (%)", 10.0, 100.0, float(def_hs), 1.0)
-        ta_act = sc4.slider("🌡️ Temp. Aire (°C)", 0.0, 35.0, float(def_ta), 0.5)
+        ph_act = sc1.slider("🧪 Peachímetro (pH)", 3.5, 9.0, _val_seguro(def_ph, 6.5, 3.5, 9.0), 0.1)
+        tds_act = float(sc2.slider("⚡ Sales / Abono (TDS ppm)", 50, 2000, int(round(_val_seguro(def_tds, 490, 50, 2000))), 25))
+        hs_act = sc3.slider("💧 Humedad Suelo (%)", 10.0, 100.0, _val_seguro(def_hs, 58.0, 10.0, 100.0), 1.0)
+        ta_act = sc4.slider("🌡️ Temp. Aire (°C)", 0.0, 35.0, _val_seguro(def_ta, 18.2, 0.0, 35.0), 0.5)
 
     vpd = vpd_kpa(ta_act, ha_act)
     borde, fondo, icono_esc, tit_esc, exp_esc, acc_esc, media_potrero = escenario_taller_visual(ta_act, hs_act, ph_act, tds_act)
